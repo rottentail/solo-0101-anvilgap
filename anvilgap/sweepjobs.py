@@ -16,6 +16,9 @@ class SweepJob:
     state: str = "queued"
     admitted_ns: int = field(default_factory=monotonic_ns)
     finished_ns: int | None = None
+    # Scheduler-only: earliest monotonic instant the job may take its next
+    # slice after a policy gap.  Zero means immediately runnable.
+    ready_ns: int = 0
 
     def public(self):
         return {

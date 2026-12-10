@@ -307,6 +307,27 @@
         "foreground"
       ],
       "verification": "python3 examples/observe.py events"
+    },
+    {
+      "id": "queue-drill",
+      "name": "同通道排队改善复演",
+      "entry": "examples/queue_drill.py 驱动 HTTP API（copper+chalk 双扫、双抽查客户端、热换方案、双取消顺序）",
+      "success": "白垩第 11 块证据 600ms 内出现、铜纹持续推进、热稳态抽查 P95<=150ms、两种取消顺序覆盖不丢不重算不串混、代次账与事件相符",
+      "failure": "证据超时、P95 越界、取消后覆盖丢失/重复/串单或代次账不平",
+      "steps": [
+        "6ms 演示盘启动生产入口并先扫铜纹再排白垩",
+        "两个 50ms 客户端抽查白垩 10-12 块并采集客户端延迟",
+        "运行中安装小读组加留白代次并核对两作业代次归属",
+        "分别演练长扫先取消与短扫先取消的覆盖完整性"
+      ],
+      "module_ids": [
+        "sweeper",
+        "gate",
+        "policy",
+        "telemetry",
+        "entry"
+      ],
+      "verification": "python3 examples/queue_drill.py --read-ms 6"
     }
   ],
   "complexity": {
