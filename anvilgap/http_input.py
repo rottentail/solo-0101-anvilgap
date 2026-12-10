@@ -4,16 +4,18 @@ from urllib.parse import parse_qs
 
 from .problems import Problem
 
+HEX_BYTES = re.compile(r"(?:[0-9a-f]{2})+\Z")
 
-def body(handler, keys):
+
+def body(handler, keys, limit=8192):
     if handler.headers.get_content_type() != "application/json":
         raise Problem(415, "content_type", "请求须使用 JSON。")
     sizes = handler.headers.get_all("Content-Length") or []
     if len(sizes) != 1 or not re.fullmatch(r"[0-9]{1,6}", sizes[0]):
         raise Problem(400, "size_required", "请求长度无效。")
     length = int(sizes[0])
-    if length > 8192:
-        raise Problem(413, "body_too_large", "请求体超过 8192 字节。")
+    if length > limit:
+        raise Problem(413, "body_too_large", f"请求体超过 {limit} 字节。")
     try:
         raw = handler.rfile.read(length)
         value = json.loads(raw)
@@ -28,6 +30,12 @@ def string(value, label):
     if not isinstance(value, str) or not 1 <= len(value) <= 64:
         raise Problem(422, "invalid_string", f"{label}须为 1 至 64 个字符。")
     return value
+
+
+def reference_bytes(value):
+    if not isinstance(value, str) or not HEX_BYTES.fullmatch(value) or len(value) > 262144:
+        raise Problem(422, "invalid_reference", "参考字节须为小写十六进制，且不超过一个封存块。")
+    return bytes.fromhex(value)
 
 
 def query(raw, allowed):

@@ -5,6 +5,7 @@ from .hot import HotDesk
 from .kernel import sample
 from .proof import ProofDesk
 from .readgroups import ReadGroups
+from .repair import RepairDesk
 from .samplebook import Samples
 from .sweep import SweepDesk
 
@@ -15,8 +16,10 @@ class VerifyService:
         self.events = EventLog()
         self.hot = HotDesk(home, self.events)
         self.samples = Samples()
-        self.groups = ReadGroups(self.catalog_index, FaceReader(read_ms), self.samples)
+        disk = FaceReader(read_ms)
+        self.groups = ReadGroups(self.catalog_index, disk, self.samples)
         self.proofs = ProofDesk(self.catalog_index, self.hot, self.groups, self.samples, self.events)
+        self.repairs = RepairDesk(self.catalog_index, self.hot, self.groups, disk, self.samples, self.events)
         self.sweeps = SweepDesk(self.groups, self.hot, self.events)
         self.events.add("service_started", edition=self.hot.current().number)
 

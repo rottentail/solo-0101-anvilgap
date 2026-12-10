@@ -23,6 +23,8 @@ export async function refreshEvents() {
   }
   const rows = records.slice().reverse().map((event) => {
     const detail = [event.count === undefined ? null : `${event.count} 块`,
+      event.block === undefined ? null : `块 ${event.block}`,
+      event.before ? `${event.before}→${event.after}` : null,
       event.discrepancies ? `${event.discrepancies} 个异常` : null,
       states[event.state], event.edition === undefined ? null : `代次 ${event.edition}`].filter(Boolean).join(' · ');
     return [make('code', `#${event.sequence}`), events[event.event] ?? '新事件', event.medium ?? '—', detail || '—'];

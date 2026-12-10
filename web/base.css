@@ -18,9 +18,10 @@ body { margin: 0; }
 h1, h2, p { margin: 0; }
 h1 { font-size: 1.6rem; font-weight: 680; letter-spacing: .2em; line-height: 1.05; }
 h2 { font-size: 1.06rem; font-weight: 660; }
-button, select, input { font: inherit; color: var(--ink); }
-button, input, select { border: 1px solid var(--edge); border-radius: 5px; background: #171c19; }
+button, select, input, textarea { font: inherit; color: var(--ink); }
+button, input, select, textarea { border: 1px solid var(--edge); border-radius: 5px; background: #171c19; }
 input, select { width: 100%; padding: .5rem .62rem; }
+textarea { width: 100%; padding: .5rem .62rem; font-family: var(--instrument); font-size: .8rem; resize: vertical; word-break: break-all; }
 button { cursor: pointer; padding: .5rem .78rem; font-weight: 620; }
 button:hover { border-color: var(--signal); }
 button:disabled { opacity: .45; cursor: default; }

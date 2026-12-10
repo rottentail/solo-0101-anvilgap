@@ -1,4 +1,4 @@
-from .http_input import body, query, query_number, string
+from .http_input import body, query, query_number, reference_bytes, string
 from .problems import Problem
 
 
@@ -30,6 +30,10 @@ def write(service, endpoint, handler):
     if endpoint == "proofs":
         values = body(handler, {"medium", "first", "count"})
         return 200, service.proofs.read(string(values["medium"], "介质标识"), values["first"], values["count"])
+    if endpoint == "repairs":
+        values = body(handler, {"medium", "block", "bytes"}, 300_000)
+        return 200, service.repairs.repair(string(values["medium"], "介质标识"), values["block"],
+                                           reference_bytes(values["bytes"]))
     if endpoint == "sweeps":
         values = body(handler, {"medium"})
         return 202, service.sweeps.submit(service.catalog_index.get(string(values["medium"], "介质标识")))

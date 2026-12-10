@@ -27,6 +27,7 @@ docker run --rm -p 127.0.0.1:8427:8427 anvilgap:local
 | --- | --- |
 | `GET media` | 查盘面、封存摘要身份与通道 |
 | `POST proofs` | 传 `medium`、`first`、`count`，获取逐块核验及等待时间 |
+| `POST repairs` | 传 `medium`、`block` 和十六进制 `bytes`，参考字节与封存摘要吻合才写回该块 |
 | `POST sweeps` | 传 `medium`，受理一个全扫 |
 | `GET sweeps`、`GET sweeps/{job}` | 查看在册作业、覆盖和异常 |
 | `POST sweeps/{job}/cancel` | 传 `{}`。作业保留已经接手的读组结果 |
@@ -42,8 +43,9 @@ docker run --rm -p 127.0.0.1:8427:8427 anvilgap:local
 python3 -m compileall -q anvilgap examples
 python3 examples/observe.py all
 python3 examples/compare.py --read-ms 6 --seconds 0.65
+python3 examples/repair.py
 ```
 
-复演各自分配回环端口和临时数据目录。对照主动采集即时核验客户端延迟、各窗全扫推进、策略代次以及同一进程的内核计数。报告区分无全扫、异通道全扫、同通道全扫、热变更期间和撤回后工况。`--raw` 可保留逐请求证据。若在资源紧张的宿主机运行，可以对照 `gate_p95_ms` 与客户端计时。发布刷新已校验的读组取值，已持有旧策略的读组完整推进后再使用新值。
+复演各自分配回环端口和临时数据目录。对照主动采集即时核验客户端延迟、各窗全扫推进、策略代次以及同一进程的内核计数。报告区分无全扫、异通道全扫、同通道全扫、热变更期间和撤回后工况。`--raw` 可保留逐请求证据。若在资源紧张的宿主机运行，可以对照 `gate_p95_ms` 与客户端计时。发布刷新已校验的读组取值，已持有旧策略的读组完整推进后再使用新值。修复演练在同通道抽读与全扫交叠时逐块恢复两处演示缺陷，并复核修复前后的回执、全扫记录与盘面字节数。
 
 自动化测试延后。上述命令通过实际服务入口演练现有契约。

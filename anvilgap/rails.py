@@ -34,4 +34,5 @@ class Rail:
                 "active_edition": self.current[2] if self.current else None,
                 "waiting_proof": sum(seat[1] == "proof" for seat in self.waiting),
                 "waiting_sweep": sum(seat[1] == "sweep" for seat in self.waiting),
+                "waiting_repair": sum(seat[1] == "repair" for seat in self.waiting),
             }

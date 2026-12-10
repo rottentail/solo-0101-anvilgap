@@ -8,7 +8,7 @@ class Samples:
     def __init__(self):
         self.lock = Lock()
         self.proofs = deque(maxlen=160)
-        self.waits = {"proof": deque(maxlen=160), "sweep": deque(maxlen=160)}
+        self.waits = {"proof": deque(maxlen=160), "sweep": deque(maxlen=160), "repair": deque(maxlen=160)}
         self.counts = Counter()
 
     def charge(self, lane, results, waited):
@@ -23,6 +23,10 @@ class Samples:
             self.proofs.append(duration)
             self.counts["proofs"] += 1
             self.counts["proof_discrepancies"] += discrepancies
+
+    def repaired(self, ok):
+        with self.lock:
+            self.counts["repairs" if ok else "repair_failures"] += 1
 
     def public(self):
         with self.lock:

@@ -7,5 +7,6 @@ export const events = {
   service_started: '进程上线', policy_changed: '方案热变更', proof_started: '即时核验受理',
   proof_finished: '即时核验完成', sweep_queued: '全扫入队', sweep_started: '全扫开始',
   sweep_cancelling: '全扫取消请求', sweep_finished: '全扫结束', slice_started: '读组开始', slice_finished: '读组完成',
+  repair_started: '盘面修复受理', repair_finished: '盘面修复完成', repair_rejected: '盘面修复拒收',
 };
 export const rails = { kiln: '窑线', spare: '副线' };

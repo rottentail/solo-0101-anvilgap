@@ -3,7 +3,7 @@ import { get, make } from './dom.js';
 import { volumes, sweepTable } from './coverage-view.js';
 import { refreshEvents } from './event-view.js';
 import { activeNumber, editedBase, resetEdit, showPolicy } from './policy-view.js';
-import { renderReceipt } from './receipt-view.js';
+import { renderReceipt, renderRepair } from './receipt-view.js';
 
 let catalog;
 let refreshing = false;
@@ -20,13 +20,15 @@ function notice(message, failure = false) {
 function setupMedia(newCatalog) {
   if (catalog?.run === newCatalog.run) return;
   catalog = newCatalog;
-  const select = get('medium');
-  select.replaceChildren(...catalog.media.map((item) => {
+  const options = catalog.media.map((item) => {
     const option = make('option', item.title);
     option.value = item.name;
     return option;
-  }));
+  });
+  get('medium').replaceChildren(...options);
+  get('repair-medium').replaceChildren(...options.map((option) => option.cloneNode(true)));
   get('proof-form').querySelector('button').disabled = false;
+  get('repair-form').querySelector('button').disabled = false;
 }
 
 async function refresh() {
@@ -99,6 +101,19 @@ get('proof-form').addEventListener('submit', (event) => {
     const result = await api('proofs', { medium: data.get('medium'), first: Number(data.get('first')), count: Number(data.get('count')) });
     renderReceipt(result);
     return '即时核验完成。';
+  });
+});
+
+get('repair-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  action(event.submitter, async () => {
+    const result = await api('repairs', {
+      medium: data.get('medium'), block: Number(data.get('block')),
+      bytes: String(data.get('bytes')).trim().toLowerCase(),
+    });
+    renderRepair(result);
+    return result.written ? '块已按封存摘要恢复。' : '该块已与封存摘要吻合，无需写回。';
   });
 });
 

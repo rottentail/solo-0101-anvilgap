@@ -50,6 +50,17 @@
           </form>
           <div id="receipt" class="receipt" aria-live="polite">等待核验</div>
         </section>
+        <section class="surface tool" aria-labelledby="repair-heading">
+          <div class="section-head"><h2 id="repair-heading">盘面修复</h2></div>
+          <form id="repair-form">
+            <label for="repair-medium">介质</label><select id="repair-medium" name="medium" required></select>
+            <label>块号 <input type="number" name="block" value="0" min="0" required></label>
+            <label for="repair-bytes">可信参考字节（十六进制）</label>
+            <textarea id="repair-bytes" name="bytes" rows="4" spellcheck="false" required></textarea>
+            <button class="affirm" type="submit" disabled>逐块恢复</button>
+          </form>
+          <div id="repair-receipt" class="receipt" aria-live="polite">等待参考字节</div>
+        </section>
         <section class="surface tool" aria-labelledby="policy-heading">
           <div class="section-head"><h2 id="policy-heading">策略热变更</h2><span id="policy-epoch" class="quiet"></span></div>
           <form id="policy-form">

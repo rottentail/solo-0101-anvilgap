@@ -49,6 +49,10 @@
     {
       "workflow_id": "events",
       "command": "python3 examples/observe.py events"
+    },
+    {
+      "workflow_id": "repair",
+      "command": "python3 examples/repair.py"
     }
   ]
 }

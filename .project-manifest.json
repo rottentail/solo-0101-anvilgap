@@ -15,7 +15,8 @@
       "撤回取值",
       "观测客户端负载",
       "采集进程样本",
-      "续读运行事件"
+      "续读运行事件",
+      "盘面逐块修复"
     ]
   },
   "modules": [
@@ -66,9 +67,10 @@
     {
       "id": "foreground",
       "name": "即时回执",
-      "responsibility": "即时核验请求、策略所属与逐块裁决",
+      "responsibility": "即时核验请求、策略所属、逐块裁决与原地修复",
       "files": [
-        "anvilgap/proof.py"
+        "anvilgap/proof.py",
+        "anvilgap/repair.py"
       ]
     },
     {
@@ -307,6 +309,26 @@
         "foreground"
       ],
       "verification": "python3 examples/observe.py events"
+    },
+    {
+      "id": "repair",
+      "name": "盘面逐块修复",
+      "entry": "POST repairs",
+      "success": "可信参考字节按封存摘要写回目标块，回执给出修复前后裁决",
+      "failure": "参考长度或摘要与封存不符返回 422，盘面保持不变",
+      "steps": [
+        "校验参考字节长度与封存摘要",
+        "经通道门控串行读改写",
+        "复核写回结果并交付回执"
+      ],
+      "module_ids": [
+        "entry",
+        "foreground",
+        "media",
+        "gate",
+        "telemetry"
+      ],
+      "verification": "python3 examples/repair.py"
     }
   ],
   "complexity": {
