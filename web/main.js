@@ -4,6 +4,7 @@ import { volumes, sweepTable } from './coverage-view.js';
 import { refreshEvents } from './event-view.js';
 import { activeNumber, editedBase, resetEdit, showPolicy } from './policy-view.js';
 import { renderReceipt } from './receipt-view.js';
+import { refreshWatch, setWatchCatalog } from './watch-view.js';
 
 let catalog;
 let refreshing = false;
@@ -27,6 +28,7 @@ function setupMedia(newCatalog) {
     return option;
   }));
   get('proof-form').querySelector('button').disabled = false;
+  setWatchCatalog(newCatalog);
 }
 
 async function refresh() {
@@ -54,6 +56,7 @@ async function refresh() {
     }
     showPolicy(policy);
     await refreshEvents();
+    await refreshWatch();
   } catch (error) {
     get('service-lamp').classList.remove('online');
     get('instance').textContent = '连接中断';

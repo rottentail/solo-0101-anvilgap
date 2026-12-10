@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 from . import api
 from .assets import resolve_asset
 from .problems import Problem
+from .watch import SseStream
 
 
 LOCAL_HOST = re.compile(r"(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?\Z", re.I)
@@ -58,7 +59,11 @@ class Handler(BaseHTTPRequestHandler):
                         raise Problem(422, "invalid_query", "该操作只读取请求体。")
                     status, data = api.write(self.server.service, endpoint, self)
                 else:
-                    status, data = 200, api.read(self.server.service, endpoint, target.query)
+                    data = api.read(self.server.service, endpoint, target.query)
+                    if isinstance(data, SseStream):
+                        data.serve(self)
+                        return
+                    status, data = 200, data
                 self.send_json(status, data)
             elif self.command == "GET":
                 mime, content = resolve_asset(target.path)

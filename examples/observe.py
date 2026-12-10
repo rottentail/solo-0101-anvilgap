@@ -123,9 +123,25 @@ def event_page(base):
     return {"sequences": [one["next"], two["next"]], "invalid": invalid["error"]}
 
 
+def subscribe(base):
+    # 订阅证据链要求全新进程与受控负载，因此复演脚本自带两台隔离实例；
+    # 这里仅把同一套断言接入 observe 工作流清单。
+    from subscribe import run_verification
+    report = run_verification(read_ms=6)
+    timing = report["main_desk"]["timing"]
+    return {
+        "load_reads": report["load_reads"],
+        "subscription_max_ms": timing["max_ms"], "slo_limit_ms": report["slo_limit_ms"],
+        "slo_met": timing["slo_met"],
+        "gap_code": report["main_desk"]["gap_recovery"]["code"],
+        "recovery_after_readback":
+            report["one_shot_recovery_volume"]["reported_only_after_readback"],
+    }
+
+
 CHECKS = {"catalog": catalog, "proof": proof, "sweep": sweep, "cancel": cancellation,
           "policy": policy, "install": installation, "restore": rollback, "pulse": pulse,
-          "process": kernel, "events": event_page}
+          "process": kernel, "events": event_page, "subscribe": subscribe}
 
 
 def main():

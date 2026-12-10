@@ -16,10 +16,12 @@ class EventLog:
     def add(self, event, **details):
         with self.lock:
             self.sequence += 1
-            self.events.append({
+            stored = {
                 "sequence": self.sequence, "at_ns": monotonic_ns(),
                 "event": event, **details,
-            })
+            }
+            self.events.append(stored)
+            return stored
 
     def page(self, run, after, limit):
         if run and run != self.run:

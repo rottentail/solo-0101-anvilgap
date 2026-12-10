@@ -25,6 +25,31 @@
 .good { color: var(--signal); }
 .bad { color: var(--bad); }
 .watching { color: var(--hot); }
+
+/* 块结论订阅面板 */
+.watch-quick { display: flex; flex-wrap: wrap; gap: .42rem; padding: 0 .82rem .7rem; }
+.watch-quick-btn { padding: .32rem .6rem; font-size: .8rem; font-weight: 560; border-radius: 999px; background: #171c19; }
+.watch-quick-btn:hover { border-color: var(--hot); color: var(--hot); }
+.watch-gap { margin: 0 .82rem .7rem; padding: .55rem .7rem; border: 1px solid #6b5530; background: #383024; color: var(--hot); border-radius: 6px; font-size: .84rem; }
+.watch-states { display: grid; gap: 0; border-top: 1px solid var(--edge); }
+.watch-state-row { padding: .62rem .9rem; display: grid; gap: .22rem; }
+.watch-state-row + .watch-state-row { border-top: 1px solid #303a34; }
+.watch-state-head { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.watch-state-head code { font-size: .86rem; }
+.watch-state-head small { flex-basis: 100%; font-size: .78rem; }
+.watch-remove { margin-left: auto; padding: .16rem .55rem; font-size: .76rem; font-weight: 520; color: var(--muted); }
+.badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .76rem; font-weight: 620; border: 1px solid currentColor; white-space: nowrap; }
+.badge-unverified { color: var(--muted); }
+.badge-ok { color: var(--signal); }
+.badge-anomaly_mismatch, .badge-anomaly_unreadable { color: var(--bad); }
+.badge-anomaly_short { color: var(--hot); }
+.watch-feed { max-height: 15rem; border-top: 1px solid var(--edge); }
+.watch-feed td { font-size: .8rem; }
+.feed-transition { font-weight: 600; }
+.t-first_anomaly, .t-anomaly_returned { color: var(--bad); }
+.t-repeat { color: var(--muted); }
+.t-recovered { color: var(--signal); }
+.t-conclusion_changed, .t-first_verified_ok { color: var(--signal); }
 @media (max-width: 450px) {
   .volume { grid-template-columns: minmax(0, 1fr) auto; }
   .volume .coverage-info { grid-column: 1 / -1; grid-row: 2; }

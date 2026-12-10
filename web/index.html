@@ -50,6 +50,21 @@
           </form>
           <div id="receipt" class="receipt" aria-live="polite">等待核验</div>
         </section>
+        <section class="surface tool" aria-labelledby="watch-heading">
+          <div class="section-head"><h2 id="watch-heading">块结论订阅</h2><span id="watch-status" class="quiet">未订阅</span></div>
+          <form id="watch-form">
+            <label for="watch-medium">按介质与块值守</label>
+            <select id="watch-medium" name="medium" required></select>
+            <div class="paired">
+              <label>块序号 <input type="number" id="watch-block" name="block" value="11" min="0" step="1" required></label>
+              <button class="affirm" type="submit" id="watch-add">订阅该块</button>
+            </div>
+          </form>
+          <div id="watch-quick" class="watch-quick" aria-label="验证组合快捷订阅"></div>
+          <div id="watch-gap" class="watch-gap" role="status" hidden></div>
+          <div id="watch-states" class="watch-states"></div>
+          <div id="watch-feed" class="scrollbox watch-feed" aria-live="polite"></div>
+        </section>
         <section class="surface tool" aria-labelledby="policy-heading">
           <div class="section-head"><h2 id="policy-heading">策略热变更</h2><span id="policy-epoch" class="quiet"></span></div>
           <form id="policy-form">

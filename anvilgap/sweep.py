@@ -7,8 +7,8 @@ from .sweepjobs import TERMINAL, SweepJob
 
 
 class SweepDesk:
-    def __init__(self, groups, hot, events):
-        self.groups, self.hot, self.events = groups, hot, events
+    def __init__(self, groups, hot, events, watch):
+        self.groups, self.hot, self.events, self.watch = groups, hot, events, watch
         self.changed = Condition()
         self.pending = deque()
         self.jobs = {}
@@ -103,9 +103,15 @@ class SweepDesk:
             results, waited = self.groups.read(job.seal, range(first, stop), edition.number, "sweep")
             with self.changed:
                 job.coverage.append(results, edition.number)
-                self.events.add("slice_finished", medium=job.seal.name, job=job.number, edition=edition.number,
-                                first=first, count=stop - first, wait_ms=waited,
-                                discrepancies=sum(item["outcome"] != "matched" for item in results))
+                watch_items = self.watch.prepare(
+                    "sweep", job.number, edition.number, job.seal.name, results)
+                finished = self.events.add(
+                    "slice_finished", medium=job.seal.name, job=job.number, edition=edition.number,
+                    first=first, count=stop - first, wait_ms=waited,
+                    discrepancies=sum(item["outcome"] != "matched" for item in results),
+                    watch_items=watch_items,
+                )
+                self.watch.publish(finished, watch_items)
                 if job.state == "cancelling" or self.stopping:
                     self.finish(job, "cancelled")
                     return
