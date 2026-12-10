@@ -1,0 +1,326 @@
+{
+  "project_name": "solo-0101-anvilgap",
+  "project_shape": "fullstack",
+  "product": {
+    "name": "砧隙",
+    "description": "在线封存介质摘要核验与读组控制",
+    "primary_interface": "浏览器工作面与 HTTP 服务",
+    "core_workflows": [
+      "查询封存目录",
+      "即时核验",
+      "全扫全介质",
+      "取消全扫",
+      "查看现行方案",
+      "发布新方案",
+      "撤回取值",
+      "观测客户端负载",
+      "采集进程样本",
+      "续读运行事件"
+    ]
+  },
+  "modules": [
+    {
+      "id": "entry",
+      "name": "工作面 HTTP 契约",
+      "responsibility": "HTTP 字段、局部来源、状态码及静态资源",
+      "files": [
+        "anvilgap/api.py",
+        "anvilgap/httpd.py",
+        "anvilgap/http_input.py",
+        "anvilgap/assets.py",
+        "anvilgap/problems.py"
+      ]
+    },
+    {
+      "id": "runtime",
+      "name": "服务进程",
+      "responsibility": "介质目录独占、部件装配和生命周期",
+      "files": [
+        "anvilgap/__main__.py",
+        "anvilgap/service.py",
+        "anvilgap/homelock.py"
+      ]
+    },
+    {
+      "id": "media",
+      "name": "封存盘面",
+      "responsibility": "清单身份、块边界、实际读取与核验语义",
+      "files": [
+        "anvilgap/books.py",
+        "anvilgap/seals.py",
+        "anvilgap/geometry.py",
+        "anvilgap/disk.py",
+        "anvilgap/seed.py",
+        "anvilgap/verdicts.py"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "通道准入",
+      "responsibility": "读组排队与块读取计量",
+      "files": [
+        "anvilgap/rails.py",
+        "anvilgap/readgroups.py"
+      ]
+    },
+    {
+      "id": "foreground",
+      "name": "即时回执",
+      "responsibility": "即时核验请求、策略所属与逐块裁决",
+      "files": [
+        "anvilgap/proof.py"
+      ]
+    },
+    {
+      "id": "sweeper",
+      "name": "全扫作业",
+      "responsibility": "排队、逐组推进、取消终态、异常摘录",
+      "files": [
+        "anvilgap/sweep.py",
+        "anvilgap/sweepjobs.py",
+        "anvilgap/coverage.py"
+      ]
+    },
+    {
+      "id": "policy",
+      "name": "热方案",
+      "responsibility": "持久代次、合法取值、在线发布与撤回",
+      "files": [
+        "anvilgap/hot.py",
+        "anvilgap/policy_disk.py",
+        "anvilgap/atomicfile.py",
+        "anvilgap/limits.py"
+      ]
+    },
+    {
+      "id": "telemetry",
+      "name": "独立观测",
+      "responsibility": "延迟分布、内核进程身份和有界事件流",
+      "files": [
+        "anvilgap/eventlog.py",
+        "anvilgap/samplebook.py",
+        "anvilgap/kernel.py",
+        "anvilgap/clock.py"
+      ]
+    },
+    {
+      "id": "web",
+      "name": "作业工位",
+      "responsibility": "介质覆盖视图、即时回执和热方案交互",
+      "files": [
+        "web/index.html",
+        "web/main.js",
+        "web/policy-view.js",
+        "web/coverage-view.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "catalog",
+      "name": "查询封存目录",
+      "entry": "GET media + HTML",
+      "success": "显示已封存几何、介质身份和通道",
+      "failure": "未知介质返回 404",
+      "steps": [
+        "载入封存清单",
+        "投影对外身份与块数",
+        "核实浏览器工作面"
+      ],
+      "module_ids": [
+        "entry",
+        "runtime",
+        "media",
+        "web"
+      ],
+      "verification": "python3 examples/observe.py catalog"
+    },
+    {
+      "id": "proof",
+      "name": "即时核验",
+      "entry": "POST proofs",
+      "success": "每块独立裁决与可关联回执",
+      "failure": "越过封存末块返回 422，短读被标记",
+      "steps": [
+        "验证区间和封存几何",
+        "共享通道读取",
+        "计算并交付逐块结果"
+      ],
+      "module_ids": [
+        "entry",
+        "foreground",
+        "media",
+        "gate",
+        "policy",
+        "telemetry"
+      ],
+      "verification": "python3 examples/observe.py proof"
+    },
+    {
+      "id": "sweep",
+      "name": "全扫全介质",
+      "entry": "POST sweeps + GET sweeps/{job}",
+      "success": "形成可核对的连续覆盖与异常位置",
+      "failure": "未知介质 404，队列已满 429",
+      "steps": [
+        "绑定封存清单",
+        "按方案读组推进",
+        "完成覆盖并保存异常位置"
+      ],
+      "module_ids": [
+        "entry",
+        "media",
+        "sweeper",
+        "gate",
+        "policy",
+        "telemetry"
+      ],
+      "verification": "python3 examples/observe.py sweep"
+    },
+    {
+      "id": "cancel",
+      "name": "取消全扫",
+      "entry": "POST sweeps/{job}/cancel",
+      "success": "排队取消无读，运行取消完成已开始读组",
+      "failure": "不存在的作业返回 404",
+      "steps": [
+        "确认作业状态",
+        "停止后续读组",
+        "收束终态与覆盖"
+      ],
+      "module_ids": [
+        "entry",
+        "sweeper",
+        "gate",
+        "telemetry"
+      ],
+      "verification": "python3 examples/observe.py cancel"
+    },
+    {
+      "id": "policy",
+      "name": "查看现行方案",
+      "entry": "GET policy",
+      "success": "返回唯一现行代次及可撤回记录",
+      "failure": "尝试非法方案取值时保留当前记录",
+      "steps": [
+        "查询当前方案",
+        "拒绝无效候选",
+        "比较现行值"
+      ],
+      "module_ids": [
+        "entry",
+        "runtime",
+        "policy"
+      ],
+      "verification": "python3 examples/observe.py policy"
+    },
+    {
+      "id": "install",
+      "name": "发布新方案",
+      "entry": "POST policy/install",
+      "success": "持续在线分批改用新代次",
+      "failure": "过期基准返回 409",
+      "steps": [
+        "验证基准",
+        "安全替换持久记录",
+        "让读组采纳"
+      ],
+      "module_ids": [
+        "entry",
+        "policy",
+        "sweeper",
+        "gate",
+        "telemetry"
+      ],
+      "verification": "python3 examples/observe.py install"
+    },
+    {
+      "id": "restore",
+      "name": "撤回取值",
+      "entry": "POST policy/restore",
+      "success": "保留目标取值以新编号发布",
+      "failure": "不存在的目标返回 404",
+      "steps": [
+        "确认历史身份",
+        "构造新发布",
+        "更新事件证据"
+      ],
+      "module_ids": [
+        "entry",
+        "policy",
+        "telemetry"
+      ],
+      "verification": "python3 examples/observe.py restore"
+    },
+    {
+      "id": "pulse",
+      "name": "观测客户端负载",
+      "entry": "GET pulse",
+      "success": "读取最近延迟分布、每通道占用和总计",
+      "failure": "无样本分布返回空值",
+      "steps": [
+        "统计完成回执和物理读组",
+        "采集通道队列",
+        "将样本窗与总量分开"
+      ],
+      "module_ids": [
+        "entry",
+        "foreground",
+        "gate",
+        "telemetry"
+      ],
+      "verification": "python3 examples/observe.py pulse"
+    },
+    {
+      "id": "process",
+      "name": "采集进程样本",
+      "entry": "GET process",
+      "success": "取同 PID 与运行标识的 Linux 读计数",
+      "failure": "无内核样本时返回 unavailable",
+      "steps": [
+        "取得服务运行标识",
+        "采集内核字段",
+        "关联 HTTP 样本"
+      ],
+      "module_ids": [
+        "entry",
+        "runtime",
+        "telemetry"
+      ],
+      "verification": "python3 examples/observe.py process"
+    },
+    {
+      "id": "events",
+      "name": "续读运行事件",
+      "entry": "GET events?run=...&after=...",
+      "success": "按当前进程序号读到因果事件",
+      "failure": "旧进程或保留窗口以外返回 409",
+      "steps": [
+        "限定页大小",
+        "按进程和游标检查",
+        "序号排序并交付"
+      ],
+      "module_ids": [
+        "entry",
+        "runtime",
+        "telemetry",
+        "foreground"
+      ],
+      "verification": "python3 examples/observe.py events"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "state_machine",
+      "resource_lifecycle",
+      "error_propagation",
+      "concurrency",
+      "versioning_audit",
+      "recovery_rollback",
+      "capacity",
+      "policy_rules",
+      "time_semantics",
+      "snapshot_consistency"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>砧隙 · 在线介质核验台</title>
+  <link rel="stylesheet" href="/anvil-ui/base.css">
+  <link rel="stylesheet" href="/anvil-ui/layout.css">
+  <link rel="stylesheet" href="/anvil-ui/instruments.css">
+  <script type="module" src="/anvil-ui/main.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="identity"><span class="mark" aria-hidden="true"></span><div><h1>砧隙</h1><p>在线介质核验台</p></div></div>
+    <div class="instance"><span id="service-lamp" class="lamp"></span><span id="instance">正在连接</span></div>
+  </header>
+  <main class="bench">
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section class="signals" aria-label="在线运行指标">
+      <div><p>即时核验 P95</p><strong id="tail">—</strong><small id="samples">等待核验样本</small></div>
+      <div><p>后台覆盖</p><strong id="scanned">—</strong><small>本进程已核验块数</small></div>
+      <div><p>常驻内存</p><strong id="rss">—</strong><small id="proc-source">Linux 进程观测</small></div>
+      <div><p>生效策略</p><strong id="active">—</strong><small id="active-limits">等待策略</small></div>
+    </section>
+    <div class="workspace">
+      <div class="primary">
+        <section class="surface" aria-labelledby="media-heading">
+          <div class="section-head"><h2 id="media-heading">盘面与覆盖</h2><span class="quiet" id="rail-status">等待通道</span></div>
+          <div id="volumes" class="volume-list"></div>
+        </section>
+        <section class="surface" aria-labelledby="sweep-heading">
+          <div class="section-head"><h2 id="sweep-heading">全扫作业</h2><span id="sweep-count" class="quiet"></span></div>
+          <div id="sweeps" class="scrollbox"></div>
+        </section>
+        <section class="surface" aria-labelledby="event-heading">
+          <div class="section-head"><h2 id="event-heading">运行事件</h2><span id="event-span" class="quiet"></span></div>
+          <div id="event-list" class="scrollbox"></div>
+        </section>
+      </div>
+      <aside class="controls" aria-label="核验与策略控制">
+        <section class="surface tool" aria-labelledby="proof-heading">
+          <div class="section-head"><h2 id="proof-heading">即时核验</h2></div>
+          <form id="proof-form">
+            <label for="medium">介质</label><select id="medium" name="medium" required></select>
+            <div class="paired">
+              <label>起始块 <input type="number" id="first" name="first" value="0" min="0" required></label>
+              <label>连续块数 <input type="number" name="count" value="1" min="1" max="4" required></label>
+            </div>
+            <button class="affirm" type="submit" disabled>核验块摘要</button>
+          </form>
+          <div id="receipt" class="receipt" aria-live="polite">等待核验</div>
+        </section>
+        <section class="surface tool" aria-labelledby="policy-heading">
+          <div class="section-head"><h2 id="policy-heading">策略热变更</h2><span id="policy-epoch" class="quiet"></span></div>
+          <form id="policy-form">
+            <label>后台每组上限（块）<input type="number" name="slice" min="1" max="24" value="16" required></label>
+            <label>组间留白（毫秒）<input type="number" name="gap" min="0" max="80" value="0" required></label>
+            <button class="warm" type="submit" disabled>发布到运行进程</button>
+            <button id="discard-policy-edit" type="button" hidden>载入当前方案</button>
+          </form>
+          <form id="restore-form" class="restore">
+            <label for="origin">撤回到已保留取值</label><select id="origin" name="origin" disabled></select>
+            <button type="submit" disabled>撤回方案</button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

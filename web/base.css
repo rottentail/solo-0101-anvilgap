@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  --ground: #141917;
+  --surface: #1b211e;
+  --edge: #35403a;
+  --muted: #a5b1a8;
+  --ink: #f3f5ec;
+  --signal: #a9e0bf;
+  --hot: #ffd38c;
+  --bad: #f8aa99;
+  --instrument: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font: 14px/1.55 system-ui, "PingFang SC", sans-serif;
+  color: var(--ink);
+  background: var(--ground);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.6rem; font-weight: 680; letter-spacing: .2em; line-height: 1.05; }
+h2 { font-size: 1.06rem; font-weight: 660; }
+button, select, input { font: inherit; color: var(--ink); }
+button, input, select { border: 1px solid var(--edge); border-radius: 5px; background: #171c19; }
+input, select { width: 100%; padding: .5rem .62rem; }
+button { cursor: pointer; padding: .5rem .78rem; font-weight: 620; }
+button:hover { border-color: var(--signal); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+small, .quiet { color: var(--muted); }
+code { font-family: var(--instrument); overflow-wrap: anywhere; }
+[hidden] { display: none !important; }

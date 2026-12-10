@@ -1,0 +1,54 @@
+{
+  "language": "Python + HTML/CSS/JavaScript",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "build_command": "python3 -m compileall -q anvilgap examples",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "catalog",
+      "command": "python3 examples/observe.py catalog"
+    },
+    {
+      "workflow_id": "proof",
+      "command": "python3 examples/observe.py proof"
+    },
+    {
+      "workflow_id": "sweep",
+      "command": "python3 examples/observe.py sweep"
+    },
+    {
+      "workflow_id": "cancel",
+      "command": "python3 examples/observe.py cancel"
+    },
+    {
+      "workflow_id": "policy",
+      "command": "python3 examples/observe.py policy"
+    },
+    {
+      "workflow_id": "install",
+      "command": "python3 examples/observe.py install"
+    },
+    {
+      "workflow_id": "restore",
+      "command": "python3 examples/observe.py restore"
+    },
+    {
+      "workflow_id": "pulse",
+      "command": "python3 examples/observe.py pulse"
+    },
+    {
+      "workflow_id": "process",
+      "command": "python3 examples/observe.py process"
+    },
+    {
+      "workflow_id": "events",
+      "command": "python3 examples/observe.py events"
+    }
+  ]
+}

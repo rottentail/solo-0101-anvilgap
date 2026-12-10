@@ -1,0 +1,2388 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "系统与存储",
+  "project_subdirection": "运行态黑盒剖析与原地热修",
+  "supported_task_types": [
+    "功能开发",
+    "功能优化",
+    "依赖升级与迁移",
+    "项目维护",
+    "问题排查与诊断"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "支持在线试行、盘面修复、异常订阅及证据交接等独立新结果，现有目录和读组提供锚点。",
+      "source_anchors": [
+        "anvilgap/proof.py",
+        "anvilgap/sweep.py",
+        "anvilgap/eventlog.py",
+        "anvilgap/hot.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "正常验证和明确规定的慢盘工况均符合基线现行契约，未确认可复现的基线缺陷。",
+      "source_anchors": []
+    },
+    "代码重构": {
+      "status": "unsupported",
+      "reason": "现有读组、热发布与 HTTP 契约已隔离，当前未证明有独立重构目标达到难度要求。",
+      "source_anchors": [
+        "anvilgap/readgroups.py",
+        "anvilgap/hot.py",
+        "anvilgap/api.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "即时读与全扫的行为迭代有真实争用及时间边界。",
+      "source_anchors": [
+        "anvilgap/proof.py",
+        "anvilgap/readgroups.py",
+        "anvilgap/sweep.py",
+        "anvilgap/rails.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "supported",
+      "reason": "未加显式格式版本的持久方案、旧控制请求和启动读取均已实现，可锚定两代格式过渡。",
+      "source_anchors": [
+        "anvilgap/policy_disk.py",
+        "anvilgap/hot.py",
+        "anvilgap/api.py"
+      ]
+    },
+    "质量保障": {
+      "status": "unsupported",
+      "reason": "读组取消、热变更与事件身份有 QA 观察基础，本轮复用相同竞争证据的候选未取得独立题位。",
+      "source_anchors": [
+        "anvilgap/sweep.py",
+        "anvilgap/eventlog.py",
+        "anvilgap/rails.py"
+      ]
+    },
+    "项目维护": {
+      "status": "supported",
+      "reason": "终态按数量保留，异常、事件和回执证据有不同生命周期，可形成长期值守清理任务。",
+      "source_anchors": [
+        "anvilgap/coverage.py",
+        "anvilgap/sweep.py",
+        "anvilgap/eventlog.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "unsupported",
+      "reason": "独立盘面争用存在比较空间，选择以实测为主的诊断占共享题位。",
+      "source_anchors": [
+        "anvilgap/rails.py",
+        "anvilgap/samplebook.py",
+        "anvilgap/kernel.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "同通道和异通道负载可对照，能用同进程热变更、通道队列和外部计时缩小根因。",
+      "source_anchors": [
+        "anvilgap/kernel.py",
+        "anvilgap/rails.py",
+        "anvilgap/readgroups.py",
+        "anvilgap/hot.py"
+      ]
+    },
+    "部署运维": {
+      "status": "unsupported",
+      "reason": "已有单进程隔离部署与持久目录，当前未证明另外一项独立部署目标达到难度要求。",
+      "source_anchors": [
+        "anvilgap/__main__.py",
+        "anvilgap/homelock.py",
+        "anvilgap/httpd.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "当前可形成的跨资源工作仍可归为项目内诊断或维护，未证明独立的外部交接目标。",
+      "source_anchors": [
+        "anvilgap/kernel.py",
+        "anvilgap/eventlog.py"
+      ]
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "依赖升级与迁移": 15,
+      "项目维护": 15,
+      "问题排查与诊断": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "seal",
+      "label": "封存条目",
+      "relations": [
+        "介质声明"
+      ],
+      "invariants": [
+        "块摘要数量与封存几何相等"
+      ]
+    },
+    {
+      "id": "rail",
+      "label": "访问通道",
+      "relations": [
+        "介质绑定"
+      ],
+      "invariants": [
+        "同一通道内最多一个读组"
+      ]
+    },
+    {
+      "id": "proof",
+      "label": "即时回执",
+      "relations": [
+        "封存条目与受理代次"
+      ],
+      "invariants": [
+        "同一次请求保存独立回执及逐块裁决"
+      ]
+    },
+    {
+      "id": "sweep",
+      "label": "全扫作业",
+      "relations": [
+        "封存条目"
+      ],
+      "invariants": [
+        "只累计完成的组"
+      ]
+    },
+    {
+      "id": "edition",
+      "label": "方案代次",
+      "relations": [
+        "当前与可撤回记录"
+      ],
+      "invariants": [
+        "编号严格递增，撤回不重用编号"
+      ]
+    },
+    {
+      "id": "finding",
+      "label": "异常块证据",
+      "relations": [
+        "作业覆盖"
+      ],
+      "invariants": [
+        "不符、短读和读失败分开统计"
+      ]
+    },
+    {
+      "id": "event",
+      "label": "事件",
+      "relations": [
+        "原进程与游标"
+      ],
+      "invariants": [
+        "序号在单次运行递增"
+      ]
+    },
+    {
+      "id": "process",
+      "label": "进程样本",
+      "relations": [
+        "同一个运行身份"
+      ],
+      "invariants": [
+        "同一身份下才比较累计值"
+      ]
+    },
+    {
+      "id": "latency",
+      "label": "采样窗",
+      "relations": [
+        "已完成即时回执"
+      ],
+      "invariants": [
+        "最近样本和累计读组计数相互独立"
+      ]
+    },
+    {
+      "id": "slice",
+      "label": "在途读组",
+      "relations": [
+        "作业或即时回执"
+      ],
+      "invariants": [
+        "每次接手组采纳一个方案代次"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "全扫作业",
+      "states": [
+        "queued",
+        "running",
+        "cancelling",
+        "cancelled",
+        "complete",
+        "failed"
+      ],
+      "transitions": [
+        "queued->running",
+        "queued->cancelled",
+        "running->cancelling",
+        "running->complete",
+        "cancelling->cancelled",
+        "running->failed"
+      ],
+      "invariants": [
+        "终态作业不会重新入队"
+      ]
+    },
+    {
+      "subject": "运行方案",
+      "states": [
+        "candidate",
+        "rejected",
+        "active",
+        "retained",
+        "expired"
+      ],
+      "transitions": [
+        "candidate->rejected",
+        "candidate->active",
+        "active->retained",
+        "retained->expired"
+      ],
+      "invariants": [
+        "撤回通过另一条候选产生新代次"
+      ]
+    },
+    {
+      "subject": "通道读组",
+      "states": [
+        "waiting",
+        "active",
+        "released"
+      ],
+      "transitions": [
+        "waiting->active",
+        "active->released"
+      ],
+      "invariants": [
+        "同一通道只有队首等待者进入活动态"
+      ]
+    },
+    {
+      "subject": "即时核验回执",
+      "states": [
+        "admitted",
+        "reading",
+        "reported"
+      ],
+      "transitions": [
+        "admitted->reading",
+        "reading->reported"
+      ],
+      "invariants": [
+        "非法请求在分配回执前拒绝"
+      ]
+    },
+    {
+      "subject": "观测事件游标",
+      "states": [
+        "unbound",
+        "current",
+        "fell_behind",
+        "run_changed"
+      ],
+      "transitions": [
+        "unbound->current",
+        "current->fell_behind",
+        "current->run_changed"
+      ],
+      "invariants": [
+        "保留区外或进程更换须重新同步"
+      ]
+    },
+    {
+      "subject": "作业留存",
+      "states": [
+        "active",
+        "terminal",
+        "retained",
+        "evicted"
+      ],
+      "transitions": [
+        "active->terminal",
+        "terminal->retained",
+        "retained->evicted"
+      ],
+      "invariants": [
+        "按终态顺序保留最后 24 项"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "策略与边界",
+      "occupied_by": [
+        "frame",
+        "bounded"
+      ],
+      "available": true
+    },
+    {
+      "family": "身份与来源",
+      "occupied_by": [
+        "seal"
+      ],
+      "available": true
+    },
+    {
+      "family": "核验裁决",
+      "occupied_by": [
+        "tail",
+        "short"
+      ],
+      "available": true
+    },
+    {
+      "family": "容量与留存",
+      "occupied_by": [
+        "verdict",
+        "cursor",
+        "memory",
+        "window"
+      ],
+      "available": true
+    },
+    {
+      "family": "并发与锁",
+      "occupied_by": [
+        "rail",
+        "race"
+      ],
+      "available": true
+    },
+    {
+      "family": "读视图与可见性",
+      "occupied_by": [
+        "snapshot"
+      ],
+      "available": true
+    },
+    {
+      "family": "恢复与回滚",
+      "occupied_by": [
+        "rev",
+        "restore"
+      ],
+      "available": true
+    },
+    {
+      "family": "资源生命周期",
+      "occupied_by": [
+        "kernel",
+        "bulk",
+        "gap",
+        "startup"
+      ],
+      "available": true
+    },
+    {
+      "family": "时间与观测",
+      "occupied_by": [
+        "count",
+        "ring"
+      ],
+      "available": true
+    },
+    {
+      "family": "版本化与审计",
+      "occupied_by": [
+        "receipt",
+        "phase"
+      ],
+      "available": true
+    },
+    {
+      "family": "作业状态",
+      "occupied_by": [
+        "job"
+      ],
+      "available": true
+    },
+    {
+      "family": "调度与分配",
+      "occupied_by": [],
+      "available": true
+    },
+    {
+      "family": "访问约束",
+      "occupied_by": [
+        "auth"
+      ],
+      "available": true
+    },
+    {
+      "family": "原子发布",
+      "occupied_by": [
+        "fail"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "frame",
+      "anchor": "anvilgap/geometry.py 的 requested",
+      "entry": "POST proofs",
+      "distinct_outcome": "空白外延按 422 拒绝",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "seal",
+      "anchor": "anvilgap/seals.py 的 read_seal",
+      "entry": "GET media + HTML",
+      "distinct_outcome": "回执与目录报告同一封存身份",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "tail",
+      "anchor": "anvilgap/verdicts.py 的 inspect",
+      "entry": "POST proofs",
+      "distinct_outcome": "白垩末块 12288 字节通过",
+      "mechanism": "error_propagation"
+    },
+    {
+      "id": "short",
+      "anchor": "anvilgap/disk.py 的 pull",
+      "entry": "POST proofs",
+      "distinct_outcome": "燧石末块报告短读和实得字节",
+      "mechanism": "error_propagation"
+    },
+    {
+      "id": "verdict",
+      "anchor": "anvilgap/coverage.py 的 append",
+      "entry": "POST sweeps + GET sweeps/{job}",
+      "distinct_outcome": "报告异常数量和具体块位置",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "rail",
+      "anchor": "anvilgap/rails.py 的 access",
+      "entry": "GET pulse",
+      "distinct_outcome": "同通道与异通道的排队时间分布",
+      "mechanism": "concurrency"
+    },
+    {
+      "id": "snapshot",
+      "anchor": "anvilgap/hot.py 的 current",
+      "entry": "POST policy/install",
+      "distinct_outcome": "同一作业覆盖包含不同策略代次",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "cursor",
+      "anchor": "anvilgap/eventlog.py 的 page",
+      "entry": "GET events?run=...&after=...",
+      "distinct_outcome": "返回游标间隙与最早保留号",
+      "mechanism": "capacity"
+    },
+    {
+      "id": "kernel",
+      "anchor": "anvilgap/kernel.py 的 sample",
+      "entry": "GET process",
+      "distinct_outcome": "实际读取增加而 read_bytes 未增加",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "count",
+      "anchor": "anvilgap/samplebook.py 的 charge",
+      "entry": "GET pulse",
+      "distinct_outcome": "重复请求计数可与后台推进分开核对",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "receipt",
+      "anchor": "anvilgap/proof.py 的 read",
+      "entry": "POST proofs",
+      "distinct_outcome": "确认开始和完成事件可按回执组合",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "ring",
+      "anchor": "anvilgap/eventlog.py 的 add",
+      "entry": "GET events?run=...&after=...",
+      "distinct_outcome": "偏老参与者能定位缺口",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "restore",
+      "anchor": "anvilgap/hot.py 的 restore",
+      "entry": "POST policy/restore",
+      "distinct_outcome": "目标缺失可稳定拒绝",
+      "mechanism": "recovery_rollback"
+    },
+    {
+      "id": "gap",
+      "anchor": "anvilgap/sweep.py 的 run_job",
+      "entry": "POST sweeps + GET sweeps/{job}",
+      "distinct_outcome": "留白改变短读尾延迟及全扫速率",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "phase",
+      "anchor": "anvilgap/coverage.py 的 public",
+      "entry": "POST sweeps + GET sweeps/{job}",
+      "distinct_outcome": "新旧覆盖相加等于已核验数",
+      "mechanism": "versioning_audit"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "catalog",
+      "description": "清单身份与实际盘面验真相互独立",
+      "observable_failure": "目录项被误当成已核验的健康证明"
+    },
+    {
+      "workflow_id": "proof",
+      "description": "末块按有效长度参与核验，缺字节不能被误判为摘要不符或吻合",
+      "observable_failure": "截短末块获健康裁决或区间跨界"
+    },
+    {
+      "workflow_id": "sweep",
+      "description": "读组完成才增加可信覆盖",
+      "observable_failure": "仅受理就增加覆盖或丢失异常块"
+    },
+    {
+      "workflow_id": "cancel",
+      "description": "取消意图和已接手组必须被区分",
+      "observable_failure": "已观察结果丢失或取消后仍开启组"
+    },
+    {
+      "workflow_id": "policy",
+      "description": "值守读到的已发布策略和尝试值需有不同身份",
+      "observable_failure": "拒绝值泄入实际方案"
+    },
+    {
+      "workflow_id": "install",
+      "description": "接受控制请求与旧读组继续完成的边界",
+      "observable_failure": "旧批次被半途重解释或失效写入覆盖新配置"
+    },
+    {
+      "workflow_id": "restore",
+      "description": "回退取值和审计代次各有独立语义",
+      "observable_failure": "重用旧身份造成新旧读组不可区分"
+    },
+    {
+      "workflow_id": "pulse",
+      "description": "时延样本数量与跨进程趋势不能混淆",
+      "observable_failure": "空窗口被误判为零延迟或一个读组算多次"
+    },
+    {
+      "workflow_id": "process",
+      "description": "逻辑读取与真正进入块层的字节在热缓存下有差异",
+      "observable_failure": "把零物理读取误判成无人访问盘面"
+    },
+    {
+      "workflow_id": "events",
+      "description": "续读必须绑定来源进程和保留起点",
+      "observable_failure": "更换进程后把序号碰巧相同的记录当作连续"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "f1-seal",
+      "task_type": "功能开发",
+      "capability_family": "身份与来源",
+      "subject": "封存身份",
+      "state": "内容逐块确认",
+      "invariant": "介质、几何与摘要关联",
+      "observable": "回执与目录报告同一封存身份",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "anvilgap/seals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/seals.py"
+        ],
+        "functions": [
+          "read_seal"
+        ]
+      },
+      "extension_seam_id": "seal"
+    },
+    {
+      "id": "f1-rail",
+      "task_type": "功能开发",
+      "capability_family": "并发与锁",
+      "subject": "物理通道",
+      "state": "前后台同时访问",
+      "invariant": "单通道队首先读且异通道不互相等待",
+      "observable": "同通道与异通道的排队时间分布",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "anvilgap/rails.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/rails.py"
+        ],
+        "functions": [
+          "access"
+        ]
+      },
+      "extension_seam_id": "rail"
+    },
+    {
+      "id": "f1-snapshot",
+      "task_type": "功能开发",
+      "capability_family": "读视图与可见性",
+      "subject": "读组的代次",
+      "state": "发布和已有读组重叠",
+      "invariant": "旧组完成后新组使用有效代次",
+      "observable": "同一作业覆盖包含不同策略代次",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "current"
+        ]
+      },
+      "extension_seam_id": "snapshot"
+    },
+    {
+      "id": "f1-short",
+      "task_type": "功能开发",
+      "capability_family": "核验裁决",
+      "subject": "短读",
+      "state": "实际文件缺字节",
+      "invariant": "区别未获得完整块与完整块损坏",
+      "observable": "燧石末块报告短读和实得字节",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "anvilgap/disk.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/disk.py"
+        ],
+        "functions": [
+          "pull"
+        ]
+      },
+      "extension_seam_id": "short"
+    },
+    {
+      "id": "f1-verdict",
+      "task_type": "功能开发",
+      "capability_family": "容量与留存",
+      "subject": "异常摘录",
+      "state": "多个不同异常出现在同一盘",
+      "invariant": "分类总量与前 48 条摘录相互独立",
+      "observable": "报告异常数量和具体块位置",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "extension_seam_id": "verdict"
+    },
+    {
+      "id": "f1-cursor",
+      "task_type": "功能开发",
+      "capability_family": "容量与留存",
+      "subject": "运行事件游标",
+      "state": "进入保留区外",
+      "invariant": "计算当前有效的续读边界",
+      "observable": "返回游标间隙与最早保留号",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/eventlog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/eventlog.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "extension_seam_id": "cursor"
+    },
+    {
+      "id": "f1-kernel",
+      "task_type": "功能开发",
+      "capability_family": "资源生命周期",
+      "subject": "内核计数",
+      "state": "页缓存已热",
+      "invariant": "逻辑请求样本、rchar 与物理读量含义不同",
+      "observable": "实际读取增加而 read_bytes 未增加",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/kernel.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/kernel.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      },
+      "extension_seam_id": "kernel"
+    },
+    {
+      "id": "f1-receipt",
+      "task_type": "功能开发",
+      "capability_family": "版本化与审计",
+      "subject": "即时回执",
+      "state": "读取跨控制变更",
+      "invariant": "一次受理归于一个代次和进程",
+      "observable": "确认开始和完成事件可按回执组合",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/proof.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/proof.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      },
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "f1-ring",
+      "task_type": "功能开发",
+      "capability_family": "时间与观测",
+      "subject": "事件序列",
+      "state": "多个异步观测同时进入",
+      "invariant": "单进程序号递增，有可恢复页界",
+      "observable": "偏老参与者能定位缺口",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "anvilgap/eventlog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/eventlog.py"
+        ],
+        "functions": [
+          "add"
+        ]
+      },
+      "extension_seam_id": "ring"
+    },
+    {
+      "id": "f1-gap",
+      "task_type": "功能开发",
+      "capability_family": "资源生命周期",
+      "subject": "后台留白",
+      "state": "高低频短读混合",
+      "invariant": "已接手组不丢进度,留白期间允许取消",
+      "observable": "留白改变短读尾延迟及全扫速率",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "run_job"
+        ]
+      },
+      "extension_seam_id": "gap"
+    },
+    {
+      "id": "f1-phase",
+      "task_type": "功能开发",
+      "capability_family": "版本化与审计",
+      "subject": "覆盖中的代次归属",
+      "state": "长作业跨多次在线发布",
+      "invariant": "保留最近代次计数和较早计数总量",
+      "observable": "新旧覆盖相加等于已核验数",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "public"
+        ]
+      },
+      "extension_seam_id": "phase"
+    },
+    {
+      "id": "f1-restore",
+      "task_type": "功能开发",
+      "capability_family": "恢复与回滚",
+      "subject": "恢复目标",
+      "state": "操作者指定保留代次",
+      "invariant": "撤回发布新代次且目标须符合范围",
+      "observable": "目标缺失可稳定拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "restore"
+        ]
+      },
+      "extension_seam_id": "restore"
+    },
+    {
+      "id": "f1-count",
+      "task_type": "功能开发",
+      "capability_family": "时间与观测",
+      "subject": "计量计数",
+      "state": "不同前后台工作到达",
+      "invariant": "区别读组、块数和字节",
+      "observable": "重复请求计数可与后台推进分开核对",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "anvilgap/samplebook.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/samplebook.py"
+        ],
+        "functions": [
+          "charge"
+        ]
+      },
+      "extension_seam_id": "count"
+    },
+    {
+      "id": "f1-frame",
+      "task_type": "功能开发",
+      "capability_family": "策略与边界",
+      "subject": "即时区间请求",
+      "state": "接近末端",
+      "invariant": "区间不能越过封存末块",
+      "observable": "空白外延按 422 拒绝",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "anvilgap/geometry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/geometry.py"
+        ],
+        "functions": [
+          "requested"
+        ]
+      },
+      "extension_seam_id": "frame"
+    },
+    {
+      "id": "f1-tail",
+      "task_type": "功能开发",
+      "capability_family": "核验裁决",
+      "subject": "末块尺寸",
+      "state": "预期末尾有不足整块的字节",
+      "invariant": "吻合依声明有效长度",
+      "observable": "白垩末块 12288 字节通过",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "anvilgap/verdicts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/verdicts.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      },
+      "extension_seam_id": "tail"
+    },
+    {
+      "id": "f2-frame",
+      "task_type": "功能优化",
+      "capability_family": "策略与边界",
+      "subject": "即时区间请求",
+      "state": "接近末端",
+      "invariant": "区间不能越过封存末块",
+      "observable": "空白外延按 422 拒绝",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "anvilgap/geometry.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/geometry.py"
+        ],
+        "functions": [
+          "requested"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f2-tail",
+      "task_type": "功能优化",
+      "capability_family": "核验裁决",
+      "subject": "末块尺寸",
+      "state": "预期末尾有不足整块的字节",
+      "invariant": "吻合依声明有效长度",
+      "observable": "白垩末块 12288 字节通过",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "anvilgap/verdicts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/verdicts.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f2-short",
+      "task_type": "功能优化",
+      "capability_family": "核验裁决",
+      "subject": "短读",
+      "state": "实际文件缺字节",
+      "invariant": "区别未获得完整块与完整块损坏",
+      "observable": "燧石末块报告短读和实得字节",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "anvilgap/disk.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/disk.py"
+        ],
+        "functions": [
+          "pull"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f2-verdict",
+      "task_type": "功能优化",
+      "capability_family": "容量与留存",
+      "subject": "异常摘录",
+      "state": "多个不同异常出现在同一盘",
+      "invariant": "分类总量与前 48 条摘录相互独立",
+      "observable": "报告异常数量和具体块位置",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f2-rail",
+      "task_type": "功能优化",
+      "capability_family": "并发与锁",
+      "subject": "物理通道",
+      "state": "前后台同时访问",
+      "invariant": "单通道队首先读且异通道不互相等待",
+      "observable": "同通道与异通道的排队时间分布",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "anvilgap/rails.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/rails.py"
+        ],
+        "functions": [
+          "access"
+        ]
+      },
+      "workflow_ids": [
+        "pulse"
+      ]
+    },
+    {
+      "id": "f2-snapshot",
+      "task_type": "功能优化",
+      "capability_family": "读视图与可见性",
+      "subject": "读组的代次",
+      "state": "发布和已有读组重叠",
+      "invariant": "旧组完成后新组使用有效代次",
+      "observable": "同一作业覆盖包含不同策略代次",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "current"
+        ]
+      },
+      "workflow_ids": [
+        "install"
+      ]
+    },
+    {
+      "id": "f2-count",
+      "task_type": "功能优化",
+      "capability_family": "时间与观测",
+      "subject": "计量计数",
+      "state": "不同前后台工作到达",
+      "invariant": "区别读组、块数和字节",
+      "observable": "重复请求计数可与后台推进分开核对",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "anvilgap/samplebook.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/samplebook.py"
+        ],
+        "functions": [
+          "charge"
+        ]
+      },
+      "workflow_ids": [
+        "pulse"
+      ]
+    },
+    {
+      "id": "f2-receipt",
+      "task_type": "功能优化",
+      "capability_family": "版本化与审计",
+      "subject": "即时回执",
+      "state": "读取跨控制变更",
+      "invariant": "一次受理归于一个代次和进程",
+      "observable": "确认开始和完成事件可按回执组合",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/proof.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/proof.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f2-job",
+      "task_type": "功能优化",
+      "capability_family": "作业状态",
+      "subject": "取消中的读组",
+      "state": "短读已开始且未完成",
+      "invariant": "保留已接手的组结果",
+      "observable": "终态覆盖是最后完成的前缀",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "cancel"
+        ]
+      },
+      "workflow_ids": [
+        "cancel"
+      ]
+    },
+    {
+      "id": "f2-bulk",
+      "task_type": "功能优化",
+      "capability_family": "资源生命周期",
+      "subject": "全扫队列",
+      "state": "大小不等的介质进入",
+      "invariant": "当前一次执行一个作业",
+      "observable": "排队任务无盘面覆盖",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "consume"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f2-race",
+      "task_type": "功能优化",
+      "capability_family": "并发与锁",
+      "subject": "控制基准",
+      "state": "不同值守操作竞争",
+      "invariant": "过期请求不覆盖已发布方案",
+      "observable": "相同 base 争用只有一个推进",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "commit"
+        ]
+      },
+      "workflow_ids": [
+        "install"
+      ]
+    },
+    {
+      "id": "f2-gap",
+      "task_type": "功能优化",
+      "capability_family": "资源生命周期",
+      "subject": "后台留白",
+      "state": "高低频短读混合",
+      "invariant": "已接手组不丢进度,留白期间允许取消",
+      "observable": "留白改变短读尾延迟及全扫速率",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "run_job"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f2-kernel",
+      "task_type": "功能优化",
+      "capability_family": "资源生命周期",
+      "subject": "内核计数",
+      "state": "页缓存已热",
+      "invariant": "逻辑请求样本、rchar 与物理读量含义不同",
+      "observable": "实际读取增加而 read_bytes 未增加",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/kernel.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/kernel.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      },
+      "workflow_ids": [
+        "process"
+      ]
+    },
+    {
+      "id": "f2-phase",
+      "task_type": "功能优化",
+      "capability_family": "版本化与审计",
+      "subject": "覆盖中的代次归属",
+      "state": "长作业跨多次在线发布",
+      "invariant": "保留最近代次计数和较早计数总量",
+      "observable": "新旧覆盖相加等于已核验数",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "public"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f2-window",
+      "task_type": "功能优化",
+      "capability_family": "容量与留存",
+      "subject": "最近请求延迟",
+      "state": "持续前台流量超过窗口",
+      "invariant": "延迟分布为最近样本且计数继续累计",
+      "observable": "160 样本封顶而总数增加",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/samplebook.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/samplebook.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      },
+      "workflow_ids": [
+        "pulse"
+      ]
+    },
+    {
+      "id": "f3-seal",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "身份与来源",
+      "subject": "封存身份",
+      "state": "内容逐块确认",
+      "invariant": "介质、几何与摘要关联",
+      "observable": "回执与目录报告同一封存身份",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "anvilgap/seals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/seals.py"
+        ],
+        "functions": [
+          "read_seal"
+        ]
+      },
+      "workflow_ids": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "f3-snapshot",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "读视图与可见性",
+      "subject": "读组的代次",
+      "state": "发布和已有读组重叠",
+      "invariant": "旧组完成后新组使用有效代次",
+      "observable": "同一作业覆盖包含不同策略代次",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "current"
+        ]
+      },
+      "workflow_ids": [
+        "install"
+      ]
+    },
+    {
+      "id": "f3-rev",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "恢复与回滚",
+      "subject": "落盘方案身份",
+      "state": "撤回与重开",
+      "invariant": "取值可復原并且编号单调",
+      "observable": "重开后现行编号和撤回记录同盘一致",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "anvilgap/policy_disk.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/policy_disk.py"
+        ],
+        "functions": [
+          "write_editions"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "f3-cursor",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "容量与留存",
+      "subject": "运行事件游标",
+      "state": "进入保留区外",
+      "invariant": "计算当前有效的续读边界",
+      "observable": "返回游标间隙与最早保留号",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/eventlog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/eventlog.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "workflow_ids": [
+        "events"
+      ]
+    },
+    {
+      "id": "f3-receipt",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "版本化与审计",
+      "subject": "即时回执",
+      "state": "读取跨控制变更",
+      "invariant": "一次受理归于一个代次和进程",
+      "observable": "确认开始和完成事件可按回执组合",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/proof.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/proof.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f3-ring",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "时间与观测",
+      "subject": "事件序列",
+      "state": "多个异步观测同时进入",
+      "invariant": "单进程序号递增，有可恢复页界",
+      "observable": "偏老参与者能定位缺口",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "anvilgap/eventlog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/eventlog.py"
+        ],
+        "functions": [
+          "add"
+        ]
+      },
+      "workflow_ids": [
+        "events"
+      ]
+    },
+    {
+      "id": "f3-memory",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "容量与留存",
+      "subject": "终态作业留存",
+      "state": "大量成功和取消交错",
+      "invariant": "保留最后 24 个终态且活动不参与淘汰",
+      "observable": "旧作业查找和新作业状态可验证",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f3-restore",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "恢复与回滚",
+      "subject": "恢复目标",
+      "state": "操作者指定保留代次",
+      "invariant": "撤回发布新代次且目标须符合范围",
+      "observable": "目标缺失可稳定拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "restore"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "f3-race",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "并发与锁",
+      "subject": "控制基准",
+      "state": "不同值守操作竞争",
+      "invariant": "过期请求不覆盖已发布方案",
+      "observable": "相同 base 争用只有一个推进",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "commit"
+        ]
+      },
+      "workflow_ids": [
+        "install"
+      ]
+    },
+    {
+      "id": "f3-bounded",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "策略与边界",
+      "subject": "取值约束",
+      "state": "限制值无效或结构不全",
+      "invariant": "发布要求完整且合法范围",
+      "observable": "保持现行方案并明确错误",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "anvilgap/limits.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/limits.py"
+        ],
+        "functions": [
+          "parse"
+        ]
+      },
+      "workflow_ids": [
+        "policy"
+      ]
+    },
+    {
+      "id": "f3-startup",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "资源生命周期",
+      "subject": "介质目录所有权",
+      "state": "第二实例尝试启动",
+      "invariant": "单实例可发布同一目录的控制状态",
+      "observable": "第二进程无法接管而现有服务仍读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/homelock.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/homelock.py"
+        ],
+        "functions": [
+          "private_home"
+        ]
+      },
+      "workflow_ids": [
+        "process"
+      ]
+    },
+    {
+      "id": "f3-auth",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "访问约束",
+      "subject": "同源控制边界",
+      "state": "来源与主机名有误",
+      "invariant": "拒绝非本机来源的变更",
+      "observable": "拒绝后代次保持原值",
+      "primary_mechanism": "authorization",
+      "source_anchors": [
+        "anvilgap/httpd.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/httpd.py"
+        ],
+        "functions": [
+          "execute"
+        ]
+      },
+      "workflow_ids": [
+        "policy"
+      ]
+    },
+    {
+      "id": "f3-fail",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "原子发布",
+      "subject": "方案替换",
+      "state": "新记录写入和发布间",
+      "invariant": "完整替换后才触发内存发布",
+      "observable": "磁盘记录永远是一份完整 JSON",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "anvilgap/atomicfile.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/atomicfile.py"
+        ],
+        "functions": [
+          "store_json"
+        ]
+      },
+      "workflow_ids": [
+        "install"
+      ]
+    },
+    {
+      "id": "f3-phase",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "版本化与审计",
+      "subject": "覆盖中的代次归属",
+      "state": "长作业跨多次在线发布",
+      "invariant": "保留最近代次计数和较早计数总量",
+      "observable": "新旧覆盖相加等于已核验数",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "public"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f3-bulk",
+      "task_type": "依赖升级与迁移",
+      "capability_family": "资源生命周期",
+      "subject": "全扫队列",
+      "state": "大小不等的介质进入",
+      "invariant": "当前一次执行一个作业",
+      "observable": "排队任务无盘面覆盖",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "consume"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f4-verdict",
+      "task_type": "项目维护",
+      "capability_family": "容量与留存",
+      "subject": "异常摘录",
+      "state": "多个不同异常出现在同一盘",
+      "invariant": "分类总量与前 48 条摘录相互独立",
+      "observable": "报告异常数量和具体块位置",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f4-cursor",
+      "task_type": "项目维护",
+      "capability_family": "容量与留存",
+      "subject": "运行事件游标",
+      "state": "进入保留区外",
+      "invariant": "计算当前有效的续读边界",
+      "observable": "返回游标间隙与最早保留号",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/eventlog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/eventlog.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "workflow_ids": [
+        "events"
+      ]
+    },
+    {
+      "id": "f4-ring",
+      "task_type": "项目维护",
+      "capability_family": "时间与观测",
+      "subject": "事件序列",
+      "state": "多个异步观测同时进入",
+      "invariant": "单进程序号递增，有可恢复页界",
+      "observable": "偏老参与者能定位缺口",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "anvilgap/eventlog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/eventlog.py"
+        ],
+        "functions": [
+          "add"
+        ]
+      },
+      "workflow_ids": [
+        "events"
+      ]
+    },
+    {
+      "id": "f4-job",
+      "task_type": "项目维护",
+      "capability_family": "作业状态",
+      "subject": "取消中的读组",
+      "state": "短读已开始且未完成",
+      "invariant": "保留已接手的组结果",
+      "observable": "终态覆盖是最后完成的前缀",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "cancel"
+        ]
+      },
+      "workflow_ids": [
+        "cancel"
+      ]
+    },
+    {
+      "id": "f4-bulk",
+      "task_type": "项目维护",
+      "capability_family": "资源生命周期",
+      "subject": "全扫队列",
+      "state": "大小不等的介质进入",
+      "invariant": "当前一次执行一个作业",
+      "observable": "排队任务无盘面覆盖",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "consume"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f4-memory",
+      "task_type": "项目维护",
+      "capability_family": "容量与留存",
+      "subject": "终态作业留存",
+      "state": "大量成功和取消交错",
+      "invariant": "保留最后 24 个终态且活动不参与淘汰",
+      "observable": "旧作业查找和新作业状态可验证",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f4-count",
+      "task_type": "项目维护",
+      "capability_family": "时间与观测",
+      "subject": "计量计数",
+      "state": "不同前后台工作到达",
+      "invariant": "区别读组、块数和字节",
+      "observable": "重复请求计数可与后台推进分开核对",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "anvilgap/samplebook.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/samplebook.py"
+        ],
+        "functions": [
+          "charge"
+        ]
+      },
+      "workflow_ids": [
+        "pulse"
+      ]
+    },
+    {
+      "id": "f4-kernel",
+      "task_type": "项目维护",
+      "capability_family": "资源生命周期",
+      "subject": "内核计数",
+      "state": "页缓存已热",
+      "invariant": "逻辑请求样本、rchar 与物理读量含义不同",
+      "observable": "实际读取增加而 read_bytes 未增加",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/kernel.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/kernel.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      },
+      "workflow_ids": [
+        "process"
+      ]
+    },
+    {
+      "id": "f4-window",
+      "task_type": "项目维护",
+      "capability_family": "容量与留存",
+      "subject": "最近请求延迟",
+      "state": "持续前台流量超过窗口",
+      "invariant": "延迟分布为最近样本且计数继续累计",
+      "observable": "160 样本封顶而总数增加",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/samplebook.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/samplebook.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      },
+      "workflow_ids": [
+        "pulse"
+      ]
+    },
+    {
+      "id": "f4-startup",
+      "task_type": "项目维护",
+      "capability_family": "资源生命周期",
+      "subject": "介质目录所有权",
+      "state": "第二实例尝试启动",
+      "invariant": "单实例可发布同一目录的控制状态",
+      "observable": "第二进程无法接管而现有服务仍读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/homelock.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/homelock.py"
+        ],
+        "functions": [
+          "private_home"
+        ]
+      },
+      "workflow_ids": [
+        "process"
+      ]
+    },
+    {
+      "id": "f4-phase",
+      "task_type": "项目维护",
+      "capability_family": "版本化与审计",
+      "subject": "覆盖中的代次归属",
+      "state": "长作业跨多次在线发布",
+      "invariant": "保留最近代次计数和较早计数总量",
+      "observable": "新旧覆盖相加等于已核验数",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "public"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f4-rev",
+      "task_type": "项目维护",
+      "capability_family": "恢复与回滚",
+      "subject": "落盘方案身份",
+      "state": "撤回与重开",
+      "invariant": "取值可復原并且编号单调",
+      "observable": "重开后现行编号和撤回记录同盘一致",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "anvilgap/policy_disk.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/policy_disk.py"
+        ],
+        "functions": [
+          "write_editions"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "f4-receipt",
+      "task_type": "项目维护",
+      "capability_family": "版本化与审计",
+      "subject": "即时回执",
+      "state": "读取跨控制变更",
+      "invariant": "一次受理归于一个代次和进程",
+      "observable": "确认开始和完成事件可按回执组合",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/proof.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/proof.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f4-fail",
+      "task_type": "项目维护",
+      "capability_family": "原子发布",
+      "subject": "方案替换",
+      "state": "新记录写入和发布间",
+      "invariant": "完整替换后才触发内存发布",
+      "observable": "磁盘记录永远是一份完整 JSON",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "anvilgap/atomicfile.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/atomicfile.py"
+        ],
+        "functions": [
+          "store_json"
+        ]
+      },
+      "workflow_ids": [
+        "install"
+      ]
+    },
+    {
+      "id": "f4-restore",
+      "task_type": "项目维护",
+      "capability_family": "恢复与回滚",
+      "subject": "恢复目标",
+      "state": "操作者指定保留代次",
+      "invariant": "撤回发布新代次且目标须符合范围",
+      "observable": "目标缺失可稳定拒绝",
+      "primary_mechanism": "recovery_rollback",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "restore"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "f5-tail",
+      "task_type": "问题排查与诊断",
+      "capability_family": "核验裁决",
+      "subject": "末块尺寸",
+      "state": "预期末尾有不足整块的字节",
+      "invariant": "吻合依声明有效长度",
+      "observable": "白垩末块 12288 字节通过",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "anvilgap/verdicts.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/verdicts.py"
+        ],
+        "functions": [
+          "inspect"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f5-short",
+      "task_type": "问题排查与诊断",
+      "capability_family": "核验裁决",
+      "subject": "短读",
+      "state": "实际文件缺字节",
+      "invariant": "区别未获得完整块与完整块损坏",
+      "observable": "燧石末块报告短读和实得字节",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "anvilgap/disk.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/disk.py"
+        ],
+        "functions": [
+          "pull"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f5-verdict",
+      "task_type": "问题排查与诊断",
+      "capability_family": "容量与留存",
+      "subject": "异常摘录",
+      "state": "多个不同异常出现在同一盘",
+      "invariant": "分类总量与前 48 条摘录相互独立",
+      "observable": "报告异常数量和具体块位置",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "append"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f5-rail",
+      "task_type": "问题排查与诊断",
+      "capability_family": "并发与锁",
+      "subject": "物理通道",
+      "state": "前后台同时访问",
+      "invariant": "单通道队首先读且异通道不互相等待",
+      "observable": "同通道与异通道的排队时间分布",
+      "primary_mechanism": "concurrency",
+      "source_anchors": [
+        "anvilgap/rails.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/rails.py"
+        ],
+        "functions": [
+          "access"
+        ]
+      },
+      "workflow_ids": [
+        "pulse"
+      ]
+    },
+    {
+      "id": "f5-snapshot",
+      "task_type": "问题排查与诊断",
+      "capability_family": "读视图与可见性",
+      "subject": "读组的代次",
+      "state": "发布和已有读组重叠",
+      "invariant": "旧组完成后新组使用有效代次",
+      "observable": "同一作业覆盖包含不同策略代次",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "anvilgap/hot.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/hot.py"
+        ],
+        "functions": [
+          "current"
+        ]
+      },
+      "workflow_ids": [
+        "install"
+      ]
+    },
+    {
+      "id": "f5-cursor",
+      "task_type": "问题排查与诊断",
+      "capability_family": "容量与留存",
+      "subject": "运行事件游标",
+      "state": "进入保留区外",
+      "invariant": "计算当前有效的续读边界",
+      "observable": "返回游标间隙与最早保留号",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/eventlog.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/eventlog.py"
+        ],
+        "functions": [
+          "page"
+        ]
+      },
+      "workflow_ids": [
+        "events"
+      ]
+    },
+    {
+      "id": "f5-kernel",
+      "task_type": "问题排查与诊断",
+      "capability_family": "资源生命周期",
+      "subject": "内核计数",
+      "state": "页缓存已热",
+      "invariant": "逻辑请求样本、rchar 与物理读量含义不同",
+      "observable": "实际读取增加而 read_bytes 未增加",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/kernel.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/kernel.py"
+        ],
+        "functions": [
+          "sample"
+        ]
+      },
+      "workflow_ids": [
+        "process"
+      ]
+    },
+    {
+      "id": "f5-count",
+      "task_type": "问题排查与诊断",
+      "capability_family": "时间与观测",
+      "subject": "计量计数",
+      "state": "不同前后台工作到达",
+      "invariant": "区别读组、块数和字节",
+      "observable": "重复请求计数可与后台推进分开核对",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "anvilgap/samplebook.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/samplebook.py"
+        ],
+        "functions": [
+          "charge"
+        ]
+      },
+      "workflow_ids": [
+        "pulse"
+      ]
+    },
+    {
+      "id": "f5-receipt",
+      "task_type": "问题排查与诊断",
+      "capability_family": "版本化与审计",
+      "subject": "即时回执",
+      "state": "读取跨控制变更",
+      "invariant": "一次受理归于一个代次和进程",
+      "observable": "确认开始和完成事件可按回执组合",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/proof.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/proof.py"
+        ],
+        "functions": [
+          "read"
+        ]
+      },
+      "workflow_ids": [
+        "proof"
+      ]
+    },
+    {
+      "id": "f5-gap",
+      "task_type": "问题排查与诊断",
+      "capability_family": "资源生命周期",
+      "subject": "后台留白",
+      "state": "高低频短读混合",
+      "invariant": "已接手组不丢进度,留白期间允许取消",
+      "observable": "留白改变短读尾延迟及全扫速率",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "run_job"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f5-window",
+      "task_type": "问题排查与诊断",
+      "capability_family": "容量与留存",
+      "subject": "最近请求延迟",
+      "state": "持续前台流量超过窗口",
+      "invariant": "延迟分布为最近样本且计数继续累计",
+      "observable": "160 样本封顶而总数增加",
+      "primary_mechanism": "capacity",
+      "source_anchors": [
+        "anvilgap/samplebook.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/samplebook.py"
+        ],
+        "functions": [
+          "finish"
+        ]
+      },
+      "workflow_ids": [
+        "pulse"
+      ]
+    },
+    {
+      "id": "f5-phase",
+      "task_type": "问题排查与诊断",
+      "capability_family": "版本化与审计",
+      "subject": "覆盖中的代次归属",
+      "state": "长作业跨多次在线发布",
+      "invariant": "保留最近代次计数和较早计数总量",
+      "observable": "新旧覆盖相加等于已核验数",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "anvilgap/coverage.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/coverage.py"
+        ],
+        "functions": [
+          "public"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f5-job",
+      "task_type": "问题排查与诊断",
+      "capability_family": "作业状态",
+      "subject": "取消中的读组",
+      "state": "短读已开始且未完成",
+      "invariant": "保留已接手的组结果",
+      "observable": "终态覆盖是最后完成的前缀",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "cancel"
+        ]
+      },
+      "workflow_ids": [
+        "cancel"
+      ]
+    },
+    {
+      "id": "f5-bulk",
+      "task_type": "问题排查与诊断",
+      "capability_family": "资源生命周期",
+      "subject": "全扫队列",
+      "state": "大小不等的介质进入",
+      "invariant": "当前一次执行一个作业",
+      "observable": "排队任务无盘面覆盖",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/sweep.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/sweep.py"
+        ],
+        "functions": [
+          "consume"
+        ]
+      },
+      "workflow_ids": [
+        "sweep"
+      ]
+    },
+    {
+      "id": "f5-startup",
+      "task_type": "问题排查与诊断",
+      "capability_family": "资源生命周期",
+      "subject": "介质目录所有权",
+      "state": "第二实例尝试启动",
+      "invariant": "单实例可发布同一目录的控制状态",
+      "observable": "第二进程无法接管而现有服务仍读",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "anvilgap/homelock.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "anvilgap/homelock.py"
+        ],
+        "functions": [
+          "private_home"
+        ]
+      },
+      "workflow_ids": [
+        "process"
+      ]
+    }
+  ]
+}
