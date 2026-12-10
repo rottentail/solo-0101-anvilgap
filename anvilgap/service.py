@@ -18,7 +18,7 @@ class VerifyService:
         self.groups = ReadGroups(self.catalog_index, FaceReader(read_ms), self.samples)
         self.proofs = ProofDesk(self.catalog_index, self.hot, self.groups, self.samples, self.events)
         self.sweeps = SweepDesk(self.groups, self.hot, self.events)
-        self.events.add("service_started", edition=self.hot.current().number)
+        self.events.add("service_started", edition=self.hot.current().number, storage=self.hot.storage)
 
     def catalog(self):
         return {"run": self.events.run, "media": [seal.public() for seal in self.catalog_index.media.values()],

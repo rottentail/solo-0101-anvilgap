@@ -19,6 +19,8 @@ def read(service, endpoint, parameters):
         return service.sweeps.detail(endpoint.split("/")[1])
     if endpoint == "policy":
         return service.hot.public()
+    if endpoint == "policy/storage":
+        return service.hot.record()
     if endpoint == "pulse":
         return service.pulse()
     if endpoint == "process":

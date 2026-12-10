@@ -31,6 +31,7 @@ docker run --rm -p 127.0.0.1:8427:8427 anvilgap:local
 | `GET sweeps`、`GET sweeps/{job}` | 查看在册作业、覆盖和异常 |
 | `POST sweeps/{job}/cancel` | 传 `{}`。作业保留已经接手的读组结果 |
 | `GET policy` | 查看生效代次和保留取值 |
+| `GET policy/storage` | 查看存储格式版本与完整方案记录 |
 | `POST policy/install` | 传 `base` 和 `limits`，其中含 `slice_blocks` 和 `gap_ms` |
 | `POST policy/restore` | 传 `base` 和保留的历史代次 `origin` |
 | `GET pulse`、`GET process` | 获取服务样本、进程身份和 Linux 计数 |
@@ -42,8 +43,11 @@ docker run --rm -p 127.0.0.1:8427:8427 anvilgap:local
 python3 -m compileall -q anvilgap examples
 python3 examples/observe.py all
 python3 examples/compare.py --read-ms 6 --seconds 0.65
+python3 examples/migrate.py
 ```
 
 复演各自分配回环端口和临时数据目录。对照主动采集即时核验客户端延迟、各窗全扫推进、策略代次以及同一进程的内核计数。报告区分无全扫、异通道全扫、同通道全扫、热变更期间和撤回后工况。`--raw` 可保留逐请求证据。若在资源紧张的宿主机运行，可以对照 `gate_p95_ms` 与客户端计时。发布刷新已校验的读组取值，已持有旧策略的读组完整推进后再使用新值。
+
+方案落盘记录自格式 2 起携带存储版本。服务打开只含旧版记录的值守卷时在进程内完成迁入，并逐项核对取值、撤回来源、现行代次与保留顺序；写入失败时按旧版继续服务并留下事件，损坏记录与无法辨认的更新版本拒绝打开且不改写原卷。`examples/migrate.py` 在含 12 条保留修订的旧卷上演练迁入、重开与两类客户端并存操作。
 
 自动化测试延后。上述命令通过实际服务入口演练现有契约。
