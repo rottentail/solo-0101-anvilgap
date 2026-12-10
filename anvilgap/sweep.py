@@ -100,11 +100,12 @@ class SweepDesk:
                     return
             self.events.add("slice_started", medium=job.seal.name, job=job.number, edition=edition.number,
                             first=first, count=stop - first)
+            began = monotonic_ns()
             results, waited = self.groups.read(job.seal, range(first, stop), edition.number, "sweep")
             with self.changed:
                 job.coverage.append(results, edition.number)
                 self.events.add("slice_finished", medium=job.seal.name, job=job.number, edition=edition.number,
-                                first=first, count=stop - first, wait_ms=waited,
+                                first=first, count=stop - first, wait_ms=waited, started_ns=began,
                                 discrepancies=sum(item["outcome"] != "matched" for item in results))
                 if job.state == "cancelling" or self.stopping:
                     self.finish(job, "cancelled")

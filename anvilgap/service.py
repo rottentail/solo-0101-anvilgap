@@ -1,6 +1,7 @@
 from .books import SealBook
 from .disk import FaceReader
 from .eventlog import EventLog
+from .handoff import Handoffs
 from .hot import HotDesk
 from .kernel import sample
 from .proof import ProofDesk
@@ -18,6 +19,7 @@ class VerifyService:
         self.groups = ReadGroups(self.catalog_index, FaceReader(read_ms), self.samples)
         self.proofs = ProofDesk(self.catalog_index, self.hot, self.groups, self.samples, self.events)
         self.sweeps = SweepDesk(self.groups, self.hot, self.events)
+        self.handoffs = Handoffs(home, self.events, self.hot)
         self.events.add("service_started", edition=self.hot.current().number)
 
     def catalog(self):

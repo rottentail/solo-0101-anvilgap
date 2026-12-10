@@ -5,7 +5,7 @@ from urllib.parse import parse_qs
 from .problems import Problem
 
 
-def body(handler, keys):
+def body(handler, keys, optional=()):
     if handler.headers.get_content_type() != "application/json":
         raise Problem(415, "content_type", "请求须使用 JSON。")
     sizes = handler.headers.get_all("Content-Length") or []
@@ -19,7 +19,7 @@ def body(handler, keys):
         value = json.loads(raw)
     except (ValueError, UnicodeError, RecursionError) as exc:
         raise Problem(400, "invalid_json", "无法读取请求中的 JSON。") from exc
-    if not isinstance(value, dict) or set(value) != set(keys):
+    if not isinstance(value, dict) or not set(keys) - set(optional) <= set(value) <= set(keys):
         raise Problem(422, "invalid_fields", "请求字段与该操作不符。")
     return value
 

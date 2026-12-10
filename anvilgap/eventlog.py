@@ -21,6 +21,17 @@ class EventLog:
                 "event": event, **details,
             })
 
+    def position(self):
+        with self.lock:
+            oldest = self.events[0]["sequence"] if self.events else self.sequence + 1
+            return self.sequence, oldest
+
+    def retained_since(self, after):
+        with self.lock:
+            oldest = self.events[0]["sequence"] if self.events else self.sequence + 1
+            kept = [dict(item) for item in self.events if item["sequence"] > after]
+            return oldest, self.sequence, kept
+
     def page(self, run, after, limit):
         if run and run != self.run:
             raise Problem(409, "event_run_changed", "服务实例已更换，请重新同步事件。", run=self.run)

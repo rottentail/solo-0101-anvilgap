@@ -123,9 +123,42 @@ def event_page(base):
     return {"sequences": [one["next"], two["next"]], "invalid": invalid["error"]}
 
 
+def handoff(base):
+    opened = request(base, "handoffs", {}, 201)
+    request(base, "proofs", {"medium": "chalk", "first": 11, "count": 1})
+    request(base, "proofs", {"medium": "copper", "first": 0, "count": 2})
+    pending = request(base, "handoffs", {}, 201)
+    early = request(base, f"handoffs/{pending['handoff']}", expected=409)
+    summary = request(base, f"handoffs/{opened['handoff']}/close", {})
+    assert summary["completed_proofs"] == 2 and summary["unfinished_proofs"] == 0
+    document = request(base, f"handoffs/{opened['handoff']}")
+    assert document["format"] == "anvilgap-handoff/1" and document["process"]["run"] == opened["run"]
+    assert document["missing"]["events_before"] is None
+    outcomes = [block["outcome"] for item in document["proofs"]["completed"] for block in item["blocks"]]
+    assert "mismatch" in outcomes
+    closed = request(base, f"handoffs/{opened['handoff']}/close", {}, 409)
+    stale = request(base, "events?limit=1")["head"]
+    for _ in range(160):
+        request(base, "proofs", {"medium": "chalk", "first": 0, "count": 1})
+    lagged = request(base, "handoffs", {"after": stale}, 201)
+    request(base, "proofs", {"medium": "chalk", "first": 1, "count": 1})
+    request(base, f"handoffs/{lagged['handoff']}/close", {})
+    gapped = request(base, f"handoffs/{lagged['handoff']}")
+    gap = gapped["missing"]["events_before"]
+    assert gap and gap["dropped"] > 0 and gapped["window"]["first_sequence"] == gap["oldest_retained"]
+    request(base, f"handoffs/{pending['handoff']}/close", {})
+    listing = request(base, "handoffs")
+    assert {item["handoff"] for item in listing["stored"]} >= {opened["handoff"], lagged["handoff"]}
+    invalid = request(base, "handoffs", {"after": 2**40}, 422)
+    missing = request(base, "handoffs/0123456789abcdef", expected=404)
+    return {"completed": summary["completed_proofs"], "gap_dropped": gap["dropped"],
+            "stored": len(listing["stored"]), "open_early": early["error"],
+            "closed_again": closed["error"], "invalid": invalid["error"], "missing": missing["error"]}
+
+
 CHECKS = {"catalog": catalog, "proof": proof, "sweep": sweep, "cancel": cancellation,
           "policy": policy, "install": installation, "restore": rollback, "pulse": pulse,
-          "process": kernel, "events": event_page}
+          "process": kernel, "events": event_page, "handoff": handoff}
 
 
 def main():

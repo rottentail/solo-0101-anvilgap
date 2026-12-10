@@ -23,6 +23,10 @@ def read(service, endpoint, parameters):
         return service.pulse()
     if endpoint == "process":
         return service.process()
+    if endpoint == "handoffs":
+        return service.handoffs.list()
+    if endpoint.startswith("handoffs/") and endpoint.count("/") == 1:
+        return service.handoffs.read_file(endpoint.split("/")[1])
     raise Problem(404, "route_missing", "未找到该接口。")
 
 
@@ -42,4 +46,10 @@ def write(service, endpoint, handler):
     if endpoint == "policy/restore":
         values = body(handler, {"base", "origin"})
         return 201, service.hot.restore(values["base"], values["origin"])
+    if endpoint == "handoffs":
+        values = body(handler, {"after"}, optional={"after"})
+        return 201, service.handoffs.open(values.get("after"))
+    if endpoint.startswith("handoffs/") and endpoint.endswith("/close") and endpoint.count("/") == 2:
+        body(handler, ())
+        return 200, service.handoffs.close(endpoint.split("/")[1])
     raise Problem(404, "route_missing", "未找到该接口。")

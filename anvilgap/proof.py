@@ -2,6 +2,7 @@ from time import monotonic_ns
 from uuid import uuid4
 
 from .clock import elapsed_ms
+from .verdicts import compact
 
 
 class ProofDesk:
@@ -21,7 +22,9 @@ class ProofDesk:
         duration = elapsed_ms(start)
         discrepancies = sum(item["outcome"] != "matched" for item in results)
         self.samples.finish(duration, discrepancies)
-        self.events.add("proof_finished", **trace, duration_ms=duration, wait_ms=waited, discrepancies=discrepancies)
+        self.events.add("proof_finished", **trace, duration_ms=duration, wait_ms=waited,
+                        discrepancies=discrepancies, started_ns=start,
+                        blocks=[compact(item) for item in results])
         return {
             **trace, "seal": seal.identity, "run": self.events.run,
             "duration_ms": duration, "wait_ms": waited, "blocks": results,
