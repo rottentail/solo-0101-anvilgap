@@ -2,6 +2,7 @@ import { api } from './client.js';
 import { get, make } from './dom.js';
 import { volumes, sweepTable } from './coverage-view.js';
 import { refreshEvents } from './event-view.js';
+import { initHandover } from './handover-view.js';
 import { activeNumber, editedBase, resetEdit, showPolicy } from './policy-view.js';
 import { renderReceipt } from './receipt-view.js';
 
@@ -126,3 +127,4 @@ get('restore-form').addEventListener('submit', (event) => {
 
 refresh();
 setInterval(refresh, 1000);
+initHandover();

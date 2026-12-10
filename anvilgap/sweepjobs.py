@@ -16,6 +16,8 @@ class SweepJob:
     state: str = "queued"
     admitted_ns: int = field(default_factory=monotonic_ns)
     finished_ns: int | None = None
+    # 最近一个已完整接手读组的逐块裁决，供取消边界证据与交接复核使用。
+    last_group: list = field(default_factory=list)
 
     def public(self):
         return {

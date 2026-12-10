@@ -123,9 +123,32 @@ def event_page(base):
     return {"sequences": [one["next"], two["next"]], "invalid": invalid["error"]}
 
 
+def handover(base):
+    submitted = request(base, "sweeps", {"medium": "chalk"}, 202)
+    job = wait_job(base, submitted["job"], "complete", "failed")
+    assert job["state"] == "complete" and job["findings"][0]["block"] == 11
+    usage = eventually(lambda: request(base, "handover/usage"),
+                       lambda value: value["records"] >= 1 and value["records_bytes"] <= value["cap_bytes"])
+    assert usage["cap_bytes"] == 262144
+    trace = eventually(lambda: request(base, f"handover/trace/{submitted['job']}"),
+                       lambda value: value["handover_state"] == "retained")
+    record = request(base, f"handover/records/{submitted['job']}")
+    assert record["klass"] == "anomaly" and record["findings"][0]["block"] == 11
+    recheck = request(base, f"handover/records/{submitted['job']}/recheck", {})
+    assert recheck["conclusion_unchanged"] is True and recheck["evidence"][0]["match"]
+    cleanup = request(base, "handover/cleanup", {})
+    audit = request(base, "handover/audit?limit=20")
+    bad_klass = request(base, "handover/records?klass=bogus", expected=422)
+    missing = request(base, "handover/records/absent-number", expected=404)
+    return {"cap_kib": usage["cap_bytes"] // 1024, "klass": record["klass"],
+            "trace": trace["disposition"], "recheck": recheck["evidence"][0]["match"],
+            "cleanup_removed": len(cleanup["removed"]), "audit_entries": len(audit["entries"]),
+            "invalid_class": bad_klass["error"], "missing": missing["error"]}
+
+
 CHECKS = {"catalog": catalog, "proof": proof, "sweep": sweep, "cancel": cancellation,
           "policy": policy, "install": installation, "restore": rollback, "pulse": pulse,
-          "process": kernel, "events": event_page}
+          "process": kernel, "events": event_page, "handover": handover}
 
 
 def main():

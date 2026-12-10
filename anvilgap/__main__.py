@@ -17,6 +17,10 @@ def arguments():
     parser.add_argument("--port", type=int, default=8427, help="端口，0 选择临时端口")
     parser.add_argument("--demo", action="store_true", help="在空目录生成确定性演示介质")
     parser.add_argument("--read-ms", type=int, default=0, choices=range(0, 21), help="每块的演练等待（毫秒）")
+    parser.add_argument("--handover-cap-bytes", type=int, default=262144,
+                        help="交接班可追踪记录总量上限（字节），默认 262144 即 256 KiB")
+    parser.add_argument("--handover-ttl-seconds", type=int, default=0,
+                        help="交接记录到期秒数；0 表示不按时间到期（容量清理始终生效）")
     parser.add_argument("--verbose", action="store_true", help="输出 HTTP 访问日志")
     return parser.parse_args()
 
@@ -26,7 +30,9 @@ def main():
     with private_home(args.home):
         if args.demo:
             seed(args.home)
-        app = VerifyService(args.home, args.read_ms)
+        app = VerifyService(args.home, args.read_ms,
+                            handover_cap_bytes=args.handover_cap_bytes,
+                            handover_ttl_seconds=args.handover_ttl_seconds)
         try:
             with Server((args.host, args.port), app, args.verbose) as server:
                 signal.signal(signal.SIGTERM, lambda *_: Thread(target=server.shutdown, daemon=True).start())

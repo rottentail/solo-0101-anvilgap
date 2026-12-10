@@ -1,0 +1,2253 @@
+{
+  "title": "砧隙交接班留存 60 单对照演练",
+  "generated_at": "2026-12-10T10:10:36+0000",
+  "environment": {
+    "python": "3.11.2",
+    "platform": "Linux-7.2.12-orbstack-00394-gbecdd6130068-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "cpu_count": 10
+  },
+  "config": {
+    "total_orders": 60,
+    "slice_blocks": 6,
+    "read_ms": 1,
+    "cap_bytes": 262144,
+    "latency_limit_ms": 250.0,
+    "running_cancel_indices": [
+      3,
+      4,
+      7,
+      15,
+      27,
+      39,
+      51
+    ],
+    "queued_cancel_indices": [
+      8,
+      20,
+      32,
+      44,
+      56
+    ],
+    "anchor_indices": [
+      1,
+      2,
+      5,
+      6
+    ],
+    "cancel_pick_indices": [
+      3,
+      4
+    ]
+  },
+  "checks": [
+    {
+      "name": "第01单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第02单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第03单 chalk 运行中取消边界",
+      "ok": true,
+      "detail": "checked=18 target=12 outcomes={'matched': 17, 'mismatch': 1, 'short': 0, 'unreadable': 0}"
+    },
+    {
+      "name": "第04单 flint 运行中取消边界",
+      "ok": true,
+      "detail": "checked=12 target=6 outcomes={'matched': 12, 'mismatch': 0, 'short': 0, 'unreadable': 0}"
+    },
+    {
+      "name": "第05单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第06单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第07单 chalk 运行中取消边界",
+      "ok": true,
+      "detail": "checked=12 target=6 outcomes={'matched': 11, 'mismatch': 1, 'short': 0, 'unreadable': 0}"
+    },
+    {
+      "name": "第08单夹入排队取消（原编号 b37ab14f）",
+      "ok": true,
+      "detail": "state=cancelled checked=0"
+    },
+    {
+      "name": "第08单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第09单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第10单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第11单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第12单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第13单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第14单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第15单 chalk 运行中取消边界",
+      "ok": true,
+      "detail": "checked=18 target=12 outcomes={'matched': 17, 'mismatch': 1, 'short': 0, 'unreadable': 0}"
+    },
+    {
+      "name": "第16单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第17单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第18单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第19单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第20单夹入排队取消（原编号 70badf1c）",
+      "ok": true,
+      "detail": "state=cancelled checked=0"
+    },
+    {
+      "name": "第20单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第21单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第22单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第23单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第24单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第25单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第26单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第27单 chalk 运行中取消边界",
+      "ok": true,
+      "detail": "checked=12 target=6 outcomes={'matched': 11, 'mismatch': 1, 'short': 0, 'unreadable': 0}"
+    },
+    {
+      "name": "第28单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第29单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第30单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第31单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第32单夹入排队取消（原编号 0e8846bb）",
+      "ok": true,
+      "detail": "state=cancelled checked=0"
+    },
+    {
+      "name": "第32单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第33单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第34单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第35单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第36单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第37单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第38单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第39单 chalk 运行中取消边界",
+      "ok": true,
+      "detail": "checked=18 target=12 outcomes={'matched': 17, 'mismatch': 1, 'short': 0, 'unreadable': 0}"
+    },
+    {
+      "name": "第40单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第41单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第42单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第43单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第44单夹入排队取消（原编号 ab8b09c9）",
+      "ok": true,
+      "detail": "state=cancelled checked=0"
+    },
+    {
+      "name": "第44单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第45单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第46单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第47单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第48单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第49单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第50单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第51单 chalk 运行中取消边界",
+      "ok": true,
+      "detail": "checked=12 target=6 outcomes={'matched': 11, 'mismatch': 1, 'short': 0, 'unreadable': 0}"
+    },
+    {
+      "name": "第52单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第53单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第54单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第55单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第56单夹入排队取消（原编号 e9c0fe4f）",
+      "ok": true,
+      "detail": "state=cancelled checked=0"
+    },
+    {
+      "name": "第56单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第57单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第58单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "第59单 白垩全扫异常块 11",
+      "ok": true,
+      "detail": "outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]"
+    },
+    {
+      "name": "第60单 燧石全扫末块短读 191/7680",
+      "ok": true,
+      "detail": "outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]"
+    },
+    {
+      "name": "65 个终态单全部沉淀交接记录",
+      "ok": true,
+      "detail": "records=65 cap=262144 bytes=54028"
+    },
+    {
+      "name": "台账同步落盘",
+      "ok": true,
+      "detail": "file_bytes=63931"
+    },
+    {
+      "name": "选中单 #1 已被挤出在册窗口",
+      "ok": true,
+      "detail": "sweeps/927524b1 -> 404 unknown_sweep"
+    },
+    {
+      "name": "选中单 #2 已被挤出在册窗口",
+      "ok": true,
+      "detail": "sweeps/a9920566 -> 404 unknown_sweep"
+    },
+    {
+      "name": "选中单 #5 已被挤出在册窗口",
+      "ok": true,
+      "detail": "sweeps/c50fcd72 -> 404 unknown_sweep"
+    },
+    {
+      "name": "选中单 #6 已被挤出在册窗口",
+      "ok": true,
+      "detail": "sweeps/9c97e3bd -> 404 unknown_sweep"
+    },
+    {
+      "name": "选中单 #3 已被挤出在册窗口",
+      "ok": true,
+      "detail": "sweeps/bcebde89 -> 404 unknown_sweep"
+    },
+    {
+      "name": "选中单 #4 已被挤出在册窗口",
+      "ok": true,
+      "detail": "sweeps/9c02bf35 -> 404 unknown_sweep"
+    },
+    {
+      "name": "最新第 60 单仍在在册列表可查",
+      "ok": true,
+      "detail": "10b2d17f state=complete"
+    },
+    {
+      "name": "异常选中单 #1（chalk 块11）凭原编号复核一致",
+      "ok": true,
+      "detail": "disposition=handover_retained recheck=True live=mismatch/65536"
+    },
+    {
+      "name": "异常选中单 #2（flint 块191）凭原编号复核一致",
+      "ok": true,
+      "detail": "disposition=handover_retained recheck=True live=short/7680"
+    },
+    {
+      "name": "异常选中单 #5（chalk 块11）凭原编号复核一致",
+      "ok": true,
+      "detail": "disposition=handover_retained recheck=True live=mismatch/65536"
+    },
+    {
+      "name": "异常选中单 #6（flint 块191）凭原编号复核一致",
+      "ok": true,
+      "detail": "disposition=handover_retained recheck=True live=short/7680"
+    },
+    {
+      "name": "取消边界选中单 #3（chalk checked=18）凭原编号复核",
+      "ok": true,
+      "detail": "boundary_blocks=6 invariant=True"
+    },
+    {
+      "name": "取消边界选中单 #4（flint checked=12）凭原编号复核",
+      "ok": true,
+      "detail": "boundary_blocks=6 invariant=True"
+    },
+    {
+      "name": "安全演练守卫作业已进入运行",
+      "ok": true,
+      "detail": "guard=4b06fdbf checked=4"
+    },
+    {
+      "name": "手动释放一个排队取消台账记录",
+      "ok": true,
+      "detail": "usage records=64"
+    },
+    {
+      "name": "被释放单的台账层给出 manual_release 原因，内存窗口副本不受影响",
+      "ok": true,
+      "detail": "disposition=live_roster handover_state=manual_release roster_state=cancelled"
+    },
+    {
+      "name": "清理第 1 轮期间守卫作业仍在册运行",
+      "ok": true,
+      "detail": "sweep_state=running trace=live_running cleanup_removed=0"
+    },
+    {
+      "name": "清理第 2 轮期间守卫作业仍在册运行",
+      "ok": true,
+      "detail": "sweep_state=running trace=live_running cleanup_removed=0"
+    },
+    {
+      "name": "清理第 3 轮期间守卫作业仍在册运行",
+      "ok": true,
+      "detail": "sweep_state=running trace=live_running cleanup_removed=0"
+    },
+    {
+      "name": "清理第 4 轮期间守卫作业仍在册运行",
+      "ok": true,
+      "detail": "sweep_state=running trace=live_running cleanup_removed=0"
+    },
+    {
+      "name": "守卫作业清理后完整完成且 768 块全部吻合（已发结论未受影响）",
+      "ok": true,
+      "detail": "state=complete outcomes={'matched': 768, 'mismatch': 0, 'short': 0, 'unreadable': 0}"
+    },
+    {
+      "name": "清理前后异常块结论逐字节不变",
+      "ok": true,
+      "detail": "[(11, 'mismatch', '09ed95d3e04f844faeb1efa23651c5d7dafacaf15c683057b6f8f7239869d449')]"
+    },
+    {
+      "name": "主实例台账始终不超过 256 KiB 配置",
+      "ok": true,
+      "detail": "records_bytes=53870 cap=262144"
+    },
+    {
+      "name": "全程未重启服务进程（PID 不变）",
+      "ok": true,
+      "detail": "pid 31064 -> 31064"
+    },
+    {
+      "name": "持续抽查交接查询 P95 与最大值均在 250ms 内",
+      "ok": true,
+      "detail": "samples=1212 p50=1.268 p95=3.146 p99=5.154 max=10.172 errors=0"
+    },
+    {
+      "name": "持续抽查期间容量不变量无越界",
+      "ok": true,
+      "detail": "max_bytes=54028"
+    },
+    {
+      "name": "同目录重启新进程后台账留存可查（交接班跨进程）",
+      "ok": true,
+      "detail": "records=65 trace=handover_retained pid=34776"
+    },
+    {
+      "name": "离线 CLI 可检查实际占用",
+      "ok": true,
+      "detail": "{\n  \"available\": true,\n  \"path\": \"/tmp/anvilgap-volume-txgwnfct/handover.json\",\n  \"file_bytes\": 64826,\n  \"cap_bytes\": 262144,\n  \"records_bytes\": 53870,\n  \"records\": 65,\n  \"ttl_seconds\": 0,\n  \"seq\": 72"
+    },
+    {
+      "name": "usage 报告的 file_bytes 与磁盘文件一致",
+      "ok": true,
+      "detail": "api=64826 stat=64826"
+    },
+    {
+      "name": "4 KiB 小上限下 36 单持续写入，records_bytes 始终不超过配置",
+      "ok": true,
+      "detail": "final_bytes=3973 cap=4096 polls_over=0"
+    },
+    {
+      "name": "容量占满时产生可核对的 capacity_evicted 审计原因",
+      "ok": true,
+      "detail": "evictions=26 example={\"seq\": 8, \"at_ms\": 1796897465567, \"action\": \"evict\", \"job\": \"f9e26f5a94cd4a7f\", \"reason\": \"capacity_evicted\", \"medium\": \"chalk\", \"klass\": \"anomaly\", \"bytes\": 694, \"trigger\": \"admit\"}"
+    },
+    {
+      "name": "被容量淘汰且挤出内存窗口的早期单可经 trace 查到淘汰原因",
+      "ok": true,
+      "detail": "first=f9e26f5a disposition=capacity_evicted handover_state=capacity_evicted roster=unknown_sweep"
+    },
+    {
+      "name": "容量演练期间交接查询仍在 250ms 内",
+      "ok": true,
+      "detail": "p95=1.73 max=2.675 samples=31"
+    },
+    {
+      "name": "TTL 2 秒到期后清理给出 ttl_expired 原因并移除 3 条台账记录",
+      "ok": true,
+      "detail": "before=['handover_retained', 'handover_retained', 'handover_retained'] expired=3 handover_state=['ttl_expired', 'ttl_expired', 'ttl_expired']"
+    },
+    {
+      "name": "到期只清理交接台账，内存在册窗口中的同批作业仍可查（两层独立）",
+      "ok": true,
+      "detail": "roster_states=['complete', 'complete', 'complete'] dispositions=['live_roster', 'live_roster', 'live_roster']"
+    },
+    {
+      "name": "到期后新作业不受影响，再次清理无到期误删",
+      "ok": true,
+      "detail": "new=5d94f036 disposition=handover_retained"
+    }
+  ],
+  "main_home": "/tmp/anvilgap-volume-txgwnfct",
+  "main": {
+    "pid_start": 31064,
+    "pid_end": 31064,
+    "run": "779ab7b884cb454bb83ad80fb9dc05a0",
+    "policy_editions": [
+      1,
+      2
+    ],
+    "orders": [
+      {
+        "index": 1,
+        "medium": "chalk",
+        "job": "927524b1f4884f0c",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 2,
+        "medium": "flint",
+        "job": "a99205666d654bca",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 3,
+        "medium": "chalk",
+        "job": "bcebde890f284563",
+        "planned": "running_cancel",
+        "actual_state": "cancelled",
+        "checked": 18,
+        "total": 144,
+        "outcomes": {
+          "matched": 17,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ],
+        "cancel_target": 12,
+        "note": "白垩取消边界，跨第 11 异常块"
+      },
+      {
+        "index": 4,
+        "medium": "flint",
+        "job": "9c02bf35bb2240b9",
+        "planned": "running_cancel",
+        "actual_state": "cancelled",
+        "checked": 12,
+        "total": 192,
+        "outcomes": {
+          "matched": 12,
+          "mismatch": 0,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [],
+        "cancel_target": 6,
+        "note": "燧石早期取消边界，远未到末块短读"
+      },
+      {
+        "index": 5,
+        "medium": "chalk",
+        "job": "c50fcd7202c544fe",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 6,
+        "medium": "flint",
+        "job": "9c97e3bd06564d32",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 7,
+        "medium": "chalk",
+        "job": "e96f6fb57c454f2c",
+        "planned": "running_cancel",
+        "actual_state": "cancelled",
+        "checked": 12,
+        "total": 144,
+        "outcomes": {
+          "matched": 11,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ],
+        "cancel_target": 6,
+        "note": "白垩早期取消边界"
+      },
+      {
+        "index": 8,
+        "medium": "flint",
+        "job": "1be0eedf36a64a5e",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 9,
+        "medium": "chalk",
+        "job": "69182b6648c54c3a",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 10,
+        "medium": "flint",
+        "job": "ff0e3069afb24bf8",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 11,
+        "medium": "chalk",
+        "job": "8d2b5a1111984c8f",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 12,
+        "medium": "flint",
+        "job": "baadad174c27447f",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 13,
+        "medium": "chalk",
+        "job": "b4488529e08c4049",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 14,
+        "medium": "flint",
+        "job": "2d71d0da135b414c",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 15,
+        "medium": "chalk",
+        "job": "a30d9c7e49134299",
+        "planned": "running_cancel",
+        "actual_state": "cancelled",
+        "checked": 18,
+        "total": 144,
+        "outcomes": {
+          "matched": 17,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ],
+        "cancel_target": 12,
+        "note": "白垩取消边界"
+      },
+      {
+        "index": 16,
+        "medium": "flint",
+        "job": "015c462b3da04d6a",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 17,
+        "medium": "chalk",
+        "job": "58bf606cb6424ccb",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 18,
+        "medium": "flint",
+        "job": "dda8994cc46b4f96",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 19,
+        "medium": "chalk",
+        "job": "db281e5954514358",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 20,
+        "medium": "flint",
+        "job": "278dafd49ddd4c61",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 21,
+        "medium": "chalk",
+        "job": "1ddb8fcf7d994017",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 22,
+        "medium": "flint",
+        "job": "4a83781c599f4a6f",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 23,
+        "medium": "chalk",
+        "job": "0ba47bc2b1a3428f",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 24,
+        "medium": "flint",
+        "job": "14b9b4f90d9c45ca",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 25,
+        "medium": "chalk",
+        "job": "9082e7555cf44aac",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 26,
+        "medium": "flint",
+        "job": "38e75a41f1e94953",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 27,
+        "medium": "chalk",
+        "job": "99043b06a3654632",
+        "planned": "running_cancel",
+        "actual_state": "cancelled",
+        "checked": 12,
+        "total": 144,
+        "outcomes": {
+          "matched": 11,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ],
+        "cancel_target": 6,
+        "note": "燧石取消边界"
+      },
+      {
+        "index": 28,
+        "medium": "flint",
+        "job": "d3621b6565aa4f75",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 29,
+        "medium": "chalk",
+        "job": "b080132cf893466a",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 30,
+        "medium": "flint",
+        "job": "6e9cca097707403e",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 31,
+        "medium": "chalk",
+        "job": "865ef9dc34e74145",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 32,
+        "medium": "flint",
+        "job": "02447974bcbc4764",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 33,
+        "medium": "chalk",
+        "job": "157ac57639a34067",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 34,
+        "medium": "flint",
+        "job": "5a112cff2fda4034",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 35,
+        "medium": "chalk",
+        "job": "c791d6cec37b4297",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 36,
+        "medium": "flint",
+        "job": "2353ab708f1a490b",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 37,
+        "medium": "chalk",
+        "job": "5765a466019a49cd",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 38,
+        "medium": "flint",
+        "job": "67d80390b9db4375",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 39,
+        "medium": "chalk",
+        "job": "cb2131f1adff4256",
+        "planned": "running_cancel",
+        "actual_state": "cancelled",
+        "checked": 18,
+        "total": 144,
+        "outcomes": {
+          "matched": 17,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ],
+        "cancel_target": 12,
+        "note": "白垩取消边界"
+      },
+      {
+        "index": 40,
+        "medium": "flint",
+        "job": "2de25a2c330948bc",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 41,
+        "medium": "chalk",
+        "job": "24bfd5ba201a48dc",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 42,
+        "medium": "flint",
+        "job": "e6ba3dfdce904b39",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 43,
+        "medium": "chalk",
+        "job": "d72ae5b3a877486f",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 44,
+        "medium": "flint",
+        "job": "e8d46c1cf3754f1c",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 45,
+        "medium": "chalk",
+        "job": "1272a603d03740a0",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 46,
+        "medium": "flint",
+        "job": "cb8579f7584d4a41",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 47,
+        "medium": "chalk",
+        "job": "f652f31cb29448e9",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 48,
+        "medium": "flint",
+        "job": "b0c6cce9ff984cd1",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 49,
+        "medium": "chalk",
+        "job": "db6560ed44524efc",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 50,
+        "medium": "flint",
+        "job": "041f7c7c2c2344bb",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 51,
+        "medium": "chalk",
+        "job": "b3fa9e553c854c27",
+        "planned": "running_cancel",
+        "actual_state": "cancelled",
+        "checked": 12,
+        "total": 144,
+        "outcomes": {
+          "matched": 11,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ],
+        "cancel_target": 6,
+        "note": "燧石取消边界"
+      },
+      {
+        "index": 52,
+        "medium": "flint",
+        "job": "39e0a2beaaf64f9c",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 53,
+        "medium": "chalk",
+        "job": "c716739b677b470d",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 54,
+        "medium": "flint",
+        "job": "ff2381e1a0324cfc",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 55,
+        "medium": "chalk",
+        "job": "1e3c447159044fda",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 56,
+        "medium": "flint",
+        "job": "0a060f9c4a6f4572",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 57,
+        "medium": "chalk",
+        "job": "ad30542f8e7c46d1",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 58,
+        "medium": "flint",
+        "job": "ef65fc832b5e4e44",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      },
+      {
+        "index": 59,
+        "medium": "chalk",
+        "job": "e130e4bbf5e94d1a",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 144,
+        "total": 144,
+        "outcomes": {
+          "matched": 143,
+          "mismatch": 1,
+          "short": 0,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          11
+        ]
+      },
+      {
+        "index": 60,
+        "medium": "flint",
+        "job": "10b2d17f90ff43c6",
+        "planned": "full",
+        "actual_state": "complete",
+        "checked": 192,
+        "total": 192,
+        "outcomes": {
+          "matched": 191,
+          "mismatch": 0,
+          "short": 1,
+          "unreadable": 0
+        },
+        "finding_blocks": [
+          191
+        ]
+      }
+    ],
+    "queued_reserves": [
+      {
+        "index": 8,
+        "job": "b37ab14ff3b540e4",
+        "medium": "chalk",
+        "checked": 0
+      },
+      {
+        "index": 20,
+        "job": "70badf1c8a1a496f",
+        "medium": "chalk",
+        "checked": 0
+      },
+      {
+        "index": 32,
+        "job": "0e8846bb49d84b56",
+        "medium": "chalk",
+        "checked": 0
+      },
+      {
+        "index": 44,
+        "job": "ab8b09c9427e48d3",
+        "medium": "chalk",
+        "checked": 0
+      },
+      {
+        "index": 56,
+        "job": "e9c0fe4fd40b4f76",
+        "medium": "chalk",
+        "checked": 0
+      }
+    ],
+    "selected_anomaly": [
+      {
+        "index": 1,
+        "job": "927524b1f4884f0c",
+        "medium": "chalk",
+        "block": 11,
+        "outcome": "mismatch",
+        "observed_bytes": 65536,
+        "recheck_match": true
+      },
+      {
+        "index": 2,
+        "job": "a99205666d654bca",
+        "medium": "flint",
+        "block": 191,
+        "outcome": "short",
+        "observed_bytes": 7680,
+        "recheck_match": true
+      },
+      {
+        "index": 5,
+        "job": "c50fcd7202c544fe",
+        "medium": "chalk",
+        "block": 11,
+        "outcome": "mismatch",
+        "observed_bytes": 65536,
+        "recheck_match": true
+      },
+      {
+        "index": 6,
+        "job": "9c97e3bd06564d32",
+        "medium": "flint",
+        "block": 191,
+        "outcome": "short",
+        "observed_bytes": 7680,
+        "recheck_match": true
+      }
+    ],
+    "selected_cancel": [
+      {
+        "index": 3,
+        "job": "bcebde890f284563",
+        "medium": "chalk",
+        "checked": 18,
+        "boundary_group_blocks": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "recheck_match": true
+      },
+      {
+        "index": 4,
+        "job": "9c02bf35bb2240b9",
+        "medium": "flint",
+        "checked": 12,
+        "boundary_group_blocks": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "recheck_match": true
+      }
+    ],
+    "window": {
+      "pushed_picks": [
+        1,
+        2,
+        5,
+        6,
+        3,
+        4
+      ],
+      "recent_job": "10b2d17f90ff43c6",
+      "recent_state": "complete"
+    },
+    "guard": {
+      "job": "4b06fdbff6474b6b",
+      "final": {
+        "state": "complete",
+        "checked": 768,
+        "outcomes": {
+          "matched": 768,
+          "mismatch": 0,
+          "short": 0,
+          "unreadable": 0
+        }
+      }
+    },
+    "released_disposable": "e9c0fe4fd40b4f76",
+    "latency": {
+      "samples": 1212,
+      "errors": 0,
+      "error_detail": [],
+      "p50_ms": 1.268,
+      "p95_ms": 3.146,
+      "p99_ms": 5.154,
+      "max_ms": 10.172,
+      "over_250_count": 0,
+      "max_records_bytes_observed": 54028,
+      "cap_bytes_observed": 262144,
+      "over_cap_polls": 0
+    },
+    "usage_final": {
+      "format": "anvilgap-handover/1",
+      "path": "/tmp/anvilgap-volume-txgwnfct/handover.json",
+      "cap_bytes": 262144,
+      "records_bytes": 53870,
+      "free_bytes": 208274,
+      "fill_ratio": 0.2055,
+      "pressure": "ok",
+      "records": 65,
+      "by_class": {
+        "routine": {
+          "count": 1,
+          "bytes": 449
+        },
+        "cancel_boundary": {
+          "count": 5,
+          "bytes": 4522
+        },
+        "anomaly": {
+          "count": 59,
+          "bytes": 48833
+        }
+      },
+      "audit_entries": 72,
+      "audit_limit": 300,
+      "ttl_seconds": 0,
+      "counters": {
+        "retained": 66,
+        "released": 1
+      },
+      "oldest_retained_ms": 1796897437163,
+      "newest_retained_ms": 1796897464638,
+      "seq": 72,
+      "persisted_seq": 72,
+      "persist_ok": true,
+      "persist_error": null,
+      "load_error": null,
+      "file_bytes": 64826
+    },
+    "cleanup_final_removed": []
+  },
+  "restart": {
+    "pid": 34776,
+    "records": 65,
+    "file_bytes": 64826,
+    "anchor_disposition": "handover_retained",
+    "cli_stdout": {
+      "available": true,
+      "path": "/tmp/anvilgap-volume-txgwnfct/handover.json",
+      "file_bytes": 64826,
+      "cap_bytes": 262144,
+      "records_bytes": 53870,
+      "records": 65,
+      "ttl_seconds": 0,
+      "seq": 72,
+      "counters": {
+        "retained": 66,
+        "released": 1
+      }
+    }
+  },
+  "capacity_drill": {
+    "home": "/tmp/anvilgap-volume-2e0sp_h7",
+    "cap_bytes": 4096,
+    "plan": [
+      "chalk",
+      "flint",
+      "chalk",
+      "flint",
+      "chalk",
+      "flint",
+      "chalk",
+      "flint",
+      "copper",
+      "copper",
+      "copper",
+      "copper",
+      "copper",
+      "copper",
+      "chalk",
+      "chalk",
+      "chalk",
+      "flint",
+      "flint",
+      "flint"
+    ],
+    "steps": [
+      {
+        "n": 1,
+        "medium": "chalk",
+        "job": "f9e26f5a94cd4a7f",
+        "state": "complete",
+        "records": 1,
+        "records_bytes": 696,
+        "evicted": 0
+      },
+      {
+        "n": 2,
+        "medium": "flint",
+        "job": "5e91880e52904e88",
+        "state": "complete",
+        "records": 2,
+        "records_bytes": 1325,
+        "evicted": 0
+      },
+      {
+        "n": 3,
+        "medium": "chalk",
+        "job": "4803707d1b3a4743",
+        "state": "complete",
+        "records": 3,
+        "records_bytes": 2020,
+        "evicted": 0
+      },
+      {
+        "n": 4,
+        "medium": "flint",
+        "job": "9300b2d321874449",
+        "state": "complete",
+        "records": 4,
+        "records_bytes": 2649,
+        "evicted": 0
+      },
+      {
+        "n": 5,
+        "medium": "chalk",
+        "job": "252c0c237d624bf4",
+        "state": "complete",
+        "records": 5,
+        "records_bytes": 3344,
+        "evicted": 0
+      },
+      {
+        "n": 6,
+        "medium": "flint",
+        "job": "f23275c0ca2f45ea",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 0
+      },
+      {
+        "n": 7,
+        "medium": "chalk",
+        "job": "c2c0054ccf8b4275",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 1
+      },
+      {
+        "n": 8,
+        "medium": "flint",
+        "job": "f966f1bfe8fd4ad5",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 2
+      },
+      {
+        "n": 9,
+        "medium": "copper",
+        "job": "28f584ca6aa24b87",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 3
+      },
+      {
+        "n": 10,
+        "medium": "copper",
+        "job": "ed25bc1c40fe4112",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 4
+      },
+      {
+        "n": 11,
+        "medium": "copper",
+        "job": "a4ac06a79b794e97",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 5
+      },
+      {
+        "n": 12,
+        "medium": "copper",
+        "job": "fb1268f8844c430b",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 6
+      },
+      {
+        "n": 13,
+        "medium": "copper",
+        "job": "65491674438346fa",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 7
+      },
+      {
+        "n": 14,
+        "medium": "copper",
+        "job": "8ecc1ceb4d514d6f",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 8
+      },
+      {
+        "n": 15,
+        "medium": "chalk",
+        "job": "94dbf737a8104ab7",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 9
+      },
+      {
+        "n": 16,
+        "medium": "chalk",
+        "job": "b3f96019a25049a4",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 4039,
+        "evicted": 10
+      },
+      {
+        "n": 17,
+        "medium": "chalk",
+        "job": "16cff415083f49a1",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 4039,
+        "evicted": 11
+      },
+      {
+        "n": 18,
+        "medium": "flint",
+        "job": "825d279020704c4f",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 4039,
+        "evicted": 12
+      },
+      {
+        "n": 19,
+        "medium": "flint",
+        "job": "c6725eed9b794c7c",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 13
+      },
+      {
+        "n": 20,
+        "medium": "flint",
+        "job": "1b3741a92d204e47",
+        "state": "complete",
+        "records": 6,
+        "records_bytes": 3973,
+        "evicted": 14
+      }
+    ],
+    "burst": [
+      "af2538a5e0a24345",
+      "3227292723ab49ae",
+      "611f491e74a04b47",
+      "ec9a847816d24354",
+      "b9663603e3dc4f7f",
+      "7df32aa112824646",
+      "f0aff05845e14d1c",
+      "27396256de0c4f25",
+      "23de28e4412d46e4",
+      "9fd86c8064c545f4",
+      "95ffdb77d492413a",
+      "8c814b09fab54946"
+    ],
+    "usage_final": {
+      "format": "anvilgap-handover/1",
+      "path": "/tmp/anvilgap-volume-2e0sp_h7/handover.json",
+      "cap_bytes": 4096,
+      "records_bytes": 3973,
+      "free_bytes": 123,
+      "fill_ratio": 0.97,
+      "pressure": "tight",
+      "records": 6,
+      "by_class": {
+        "routine": {
+          "count": 0,
+          "bytes": 0
+        },
+        "cancel_boundary": {
+          "count": 0,
+          "bytes": 0
+        },
+        "anomaly": {
+          "count": 6,
+          "bytes": 3966
+        }
+      },
+      "audit_entries": 58,
+      "audit_limit": 300,
+      "ttl_seconds": 0,
+      "counters": {
+        "retained": 32,
+        "evicted_capacity": 26
+      },
+      "oldest_retained_ms": 1796897465957,
+      "newest_retained_ms": 1796897466105,
+      "seq": 58,
+      "persisted_seq": 58,
+      "persist_ok": true,
+      "persist_error": null,
+      "load_error": null,
+      "file_bytes": 13274
+    },
+    "eviction_count": 26,
+    "eviction_example": {
+      "seq": 8,
+      "at_ms": 1796897465567,
+      "action": "evict",
+      "job": "f9e26f5a94cd4a7f",
+      "reason": "capacity_evicted",
+      "medium": "chalk",
+      "klass": "anomaly",
+      "bytes": 694,
+      "trigger": "admit"
+    },
+    "first_trace": "capacity_evicted",
+    "latency": {
+      "samples": 31,
+      "errors": 0,
+      "error_detail": [],
+      "p50_ms": 0.749,
+      "p95_ms": 1.73,
+      "p99_ms": 2.675,
+      "max_ms": 2.675,
+      "over_250_count": 0,
+      "max_records_bytes_observed": 4039,
+      "cap_bytes_observed": 4096,
+      "over_cap_polls": 0
+    }
+  },
+  "expiry_drill": {
+    "home": "/tmp/anvilgap-volume-r4dvfefq",
+    "ttl_seconds": 2,
+    "jobs": [
+      "1a2bd03406d64d39",
+      "68bdadd808124d80",
+      "686c3a407e484278"
+    ],
+    "expired": [
+      {
+        "job": "1a2bd03406d64d39",
+        "medium": "chalk",
+        "klass": "anomaly",
+        "reason": "ttl_expired",
+        "bytes": 703,
+        "at_ms": 1796897469261
+      },
+      {
+        "job": "68bdadd808124d80",
+        "medium": "flint",
+        "klass": "anomaly",
+        "reason": "ttl_expired",
+        "bytes": 637,
+        "at_ms": 1796897469261
+      },
+      {
+        "job": "686c3a407e484278",
+        "medium": "chalk",
+        "klass": "anomaly",
+        "reason": "ttl_expired",
+        "bytes": 703,
+        "at_ms": 1796897469261
+      }
+    ],
+    "traces_after": [
+      {
+        "job": "1a2bd03406d64d39",
+        "disposition": "live_roster",
+        "handover_state": "ttl_expired",
+        "reason": "terminal_window"
+      },
+      {
+        "job": "68bdadd808124d80",
+        "disposition": "live_roster",
+        "handover_state": "ttl_expired",
+        "reason": "terminal_window"
+      },
+      {
+        "job": "686c3a407e484278",
+        "disposition": "live_roster",
+        "handover_state": "ttl_expired",
+        "reason": "terminal_window"
+      }
+    ],
+    "roster_states": [
+      "complete",
+      "complete",
+      "complete"
+    ],
+    "new_job": "5d94f036b9ee47e4",
+    "usage_after": {
+      "format": "anvilgap-handover/1",
+      "path": "/tmp/anvilgap-volume-r4dvfefq/handover.json",
+      "cap_bytes": 262144,
+      "records_bytes": 705,
+      "free_bytes": 261439,
+      "fill_ratio": 0.0027,
+      "pressure": "ok",
+      "records": 1,
+      "by_class": {
+        "routine": {
+          "count": 0,
+          "bytes": 0
+        },
+        "cancel_boundary": {
+          "count": 0,
+          "bytes": 0
+        },
+        "anomaly": {
+          "count": 1,
+          "bytes": 703
+        }
+      },
+      "audit_entries": 9,
+      "audit_limit": 300,
+      "ttl_seconds": 2,
+      "counters": {
+        "retained": 4,
+        "expired_ttl": 3
+      },
+      "oldest_retained_ms": 1796897469371,
+      "newest_retained_ms": 1796897469371,
+      "seq": 9,
+      "persisted_seq": 9,
+      "persist_ok": true,
+      "persist_error": null,
+      "load_error": null,
+      "file_bytes": 2200
+    }
+  },
+  "overall_ok": true
+}

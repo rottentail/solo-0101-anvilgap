@@ -16,8 +16,9 @@ def medium_home():
 
 
 @contextmanager
-def instance(home, read_ms=0):
-    args = [executable, "-m", "anvilgap", "--home", str(home), "--demo", "--port", "0", "--read-ms", str(read_ms)]
+def instance(home, read_ms=0, extra_args=()):
+    args = [executable, "-m", "anvilgap", "--home", str(home), "--demo", "--port", "0", "--read-ms", str(read_ms),
+            *extra_args]
     with Popen(args, cwd=ROOT, stdout=PIPE, bufsize=0) as process:
         try:
             with DefaultSelector() as watcher:

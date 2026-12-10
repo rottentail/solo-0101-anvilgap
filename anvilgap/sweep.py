@@ -7,8 +7,9 @@ from .sweepjobs import TERMINAL, SweepJob
 
 
 class SweepDesk:
-    def __init__(self, groups, hot, events):
+    def __init__(self, groups, hot, events, handover=None):
         self.groups, self.hot, self.events = groups, hot, events
+        self.handover = handover
         self.changed = Condition()
         self.pending = deque()
         self.jobs = {}
@@ -44,6 +45,23 @@ class SweepDesk:
         with self.changed:
             return self.lookup(number).public()
 
+    def roster_view(self, number):
+        """供交接溯源对照内存在册状态；不存在返回 None。"""
+        with self.changed:
+            job = self.jobs.get(number)
+            if job is None:
+                return None
+            return {
+                "job": job.number, "medium": job.seal.name, "state": job.state,
+                "checked": job.coverage.next_block, "total": job.seal.geometry.blocks,
+                "in_terminal_window": job.number in self.terminal,
+            }
+
+    def is_active(self, number):
+        with self.changed:
+            job = self.jobs.get(number)
+            return job is not None and job.state not in TERMINAL
+
     def list(self):
         with self.changed:
             return {"jobs": [job.public() for job in reversed(self.jobs.values())]}
@@ -68,6 +86,9 @@ class SweepDesk:
             del self.jobs[self.terminal.popleft()]
         self.events.add("sweep_finished", medium=job.seal.name, job=job.number, state=outcome,
                         checked=job.coverage.next_block, findings=len(job.coverage.findings))
+        if self.handover is not None:
+            # 终态快照进入有界交接台账；即使本单随即被 24 单窗口淘汰也仍可按原编号复核。
+            self.handover.archive(job)
 
     def consume(self):
         while True:
@@ -103,6 +124,7 @@ class SweepDesk:
             results, waited = self.groups.read(job.seal, range(first, stop), edition.number, "sweep")
             with self.changed:
                 job.coverage.append(results, edition.number)
+                job.last_group = results
                 self.events.add("slice_finished", medium=job.seal.name, job=job.number, edition=edition.number,
                                 first=first, count=stop - first, wait_ms=waited,
                                 discrepancies=sum(item["outcome"] != "matched" for item in results))

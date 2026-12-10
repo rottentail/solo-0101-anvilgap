@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/anvil-ui/base.css">
   <link rel="stylesheet" href="/anvil-ui/layout.css">
   <link rel="stylesheet" href="/anvil-ui/instruments.css">
+  <link rel="stylesheet" href="/anvil-ui/handover.css">
   <script type="module" src="/anvil-ui/main.js"></script>
 </head>
 <body>
@@ -31,6 +32,31 @@
         <section class="surface" aria-labelledby="sweep-heading">
           <div class="section-head"><h2 id="sweep-heading">全扫作业</h2><span id="sweep-count" class="quiet"></span></div>
           <div id="sweeps" class="scrollbox"></div>
+        </section>
+        <section class="surface handover-panel" aria-labelledby="handover-heading">
+          <div class="section-head">
+            <h2 id="handover-heading">交接班留存</h2>
+            <span class="handover-head-actions">
+              <span id="handover-count" class="quiet"></span>
+              <button id="handover-cleanup" class="minor" type="button">执行清理</button>
+            </span>
+          </div>
+          <div class="handover-usage">
+            <div class="meter" role="meter" aria-label="交接台账容量占用" aria-valuemin="0" aria-valuemax="100" id="handover-meter">
+              <span id="handover-meter-fill" class="meter-fill ok"></span>
+            </div>
+            <div class="handover-usage-lines">
+              <strong id="handover-usage-text">等待台账样本</strong>
+              <small id="handover-usage-meta" class="quiet"></small>
+            </div>
+            <p id="handover-notice" class="handover-notice" role="status" hidden></p>
+          </div>
+          <div id="handover-records" class="scrollbox handover-records"></div>
+          <div id="handover-detail" class="handover-detail" aria-live="polite">选择任一原编号查看去向、证据与处理原因。</div>
+          <details class="handover-audit">
+            <summary>最近留存与清理原因（审计）</summary>
+            <div id="handover-audit" class="scrollbox"></div>
+          </details>
         </section>
         <section class="surface" aria-labelledby="event-heading">
           <div class="section-head"><h2 id="event-heading">运行事件</h2><span id="event-span" class="quiet"></span></div>

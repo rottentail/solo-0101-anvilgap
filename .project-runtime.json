@@ -49,6 +49,14 @@
     {
       "workflow_id": "events",
       "command": "python3 examples/observe.py events"
+    },
+    {
+      "workflow_id": "handover",
+      "command": "python3 examples/observe.py handover"
+    },
+    {
+      "workflow_id": "handover-drill",
+      "command": "python3 examples/handover_drill.py"
     }
   ]
 }

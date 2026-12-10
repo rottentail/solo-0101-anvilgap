@@ -1,0 +1,120 @@
+[PASS] 第01单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第02单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第03单 chalk 运行中取消边界 — checked=18 target=12 outcomes={'matched': 17, 'mismatch': 1, 'short': 0, 'unreadable': 0}
+[PASS] 第04单 flint 运行中取消边界 — checked=12 target=6 outcomes={'matched': 12, 'mismatch': 0, 'short': 0, 'unreadable': 0}
+[PASS] 第05单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第06单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第07单 chalk 运行中取消边界 — checked=12 target=6 outcomes={'matched': 11, 'mismatch': 1, 'short': 0, 'unreadable': 0}
+[PASS] 第08单夹入排队取消（原编号 b37ab14f） — state=cancelled checked=0
+[PASS] 第08单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第09单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第10单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第11单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第12单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第13单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第14单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第15单 chalk 运行中取消边界 — checked=18 target=12 outcomes={'matched': 17, 'mismatch': 1, 'short': 0, 'unreadable': 0}
+[PASS] 第16单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第17单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第18单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第19单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第20单夹入排队取消（原编号 70badf1c） — state=cancelled checked=0
+[PASS] 第20单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第21单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第22单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第23单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第24单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第25单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第26单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第27单 chalk 运行中取消边界 — checked=12 target=6 outcomes={'matched': 11, 'mismatch': 1, 'short': 0, 'unreadable': 0}
+[PASS] 第28单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第29单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第30单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第31单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第32单夹入排队取消（原编号 0e8846bb） — state=cancelled checked=0
+[PASS] 第32单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第33单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第34单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第35单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第36单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第37单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第38单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第39单 chalk 运行中取消边界 — checked=18 target=12 outcomes={'matched': 17, 'mismatch': 1, 'short': 0, 'unreadable': 0}
+[PASS] 第40单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第41单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第42单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第43单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第44单夹入排队取消（原编号 ab8b09c9） — state=cancelled checked=0
+[PASS] 第44单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第45单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第46单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第47单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第48单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第49单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第50单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第51单 chalk 运行中取消边界 — checked=12 target=6 outcomes={'matched': 11, 'mismatch': 1, 'short': 0, 'unreadable': 0}
+[PASS] 第52单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第53单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第54单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第55单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第56单夹入排队取消（原编号 e9c0fe4f） — state=cancelled checked=0
+[PASS] 第56单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第57单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第58单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 第59单 白垩全扫异常块 11 — outcomes={'matched': 143, 'mismatch': 1, 'short': 0, 'unreadable': 0} blocks=[11]
+[PASS] 第60单 燧石全扫末块短读 191/7680 — outcomes={'matched': 191, 'mismatch': 0, 'short': 1, 'unreadable': 0} blocks=[191]
+[PASS] 65 个终态单全部沉淀交接记录 — records=65 cap=262144 bytes=54028
+[PASS] 台账同步落盘 — file_bytes=63931
+[PASS] 选中单 #1 已被挤出在册窗口 — sweeps/927524b1 -> 404 unknown_sweep
+[PASS] 选中单 #2 已被挤出在册窗口 — sweeps/a9920566 -> 404 unknown_sweep
+[PASS] 选中单 #5 已被挤出在册窗口 — sweeps/c50fcd72 -> 404 unknown_sweep
+[PASS] 选中单 #6 已被挤出在册窗口 — sweeps/9c97e3bd -> 404 unknown_sweep
+[PASS] 选中单 #3 已被挤出在册窗口 — sweeps/bcebde89 -> 404 unknown_sweep
+[PASS] 选中单 #4 已被挤出在册窗口 — sweeps/9c02bf35 -> 404 unknown_sweep
+[PASS] 最新第 60 单仍在在册列表可查 — 10b2d17f state=complete
+[PASS] 异常选中单 #1（chalk 块11）凭原编号复核一致 — disposition=handover_retained recheck=True live=mismatch/65536
+[PASS] 异常选中单 #2（flint 块191）凭原编号复核一致 — disposition=handover_retained recheck=True live=short/7680
+[PASS] 异常选中单 #5（chalk 块11）凭原编号复核一致 — disposition=handover_retained recheck=True live=mismatch/65536
+[PASS] 异常选中单 #6（flint 块191）凭原编号复核一致 — disposition=handover_retained recheck=True live=short/7680
+[PASS] 取消边界选中单 #3（chalk checked=18）凭原编号复核 — boundary_blocks=6 invariant=True
+[PASS] 取消边界选中单 #4（flint checked=12）凭原编号复核 — boundary_blocks=6 invariant=True
+[PASS] 安全演练守卫作业已进入运行 — guard=4b06fdbf checked=4
+[PASS] 手动释放一个排队取消台账记录 — usage records=64
+[PASS] 被释放单的台账层给出 manual_release 原因，内存窗口副本不受影响 — disposition=live_roster handover_state=manual_release roster_state=cancelled
+[PASS] 清理第 1 轮期间守卫作业仍在册运行 — sweep_state=running trace=live_running cleanup_removed=0
+[PASS] 清理第 2 轮期间守卫作业仍在册运行 — sweep_state=running trace=live_running cleanup_removed=0
+[PASS] 清理第 3 轮期间守卫作业仍在册运行 — sweep_state=running trace=live_running cleanup_removed=0
+[PASS] 清理第 4 轮期间守卫作业仍在册运行 — sweep_state=running trace=live_running cleanup_removed=0
+[PASS] 守卫作业清理后完整完成且 768 块全部吻合（已发结论未受影响） — state=complete outcomes={'matched': 768, 'mismatch': 0, 'short': 0, 'unreadable': 0}
+[PASS] 清理前后异常块结论逐字节不变 — [(11, 'mismatch', '09ed95d3e04f844faeb1efa23651c5d7dafacaf15c683057b6f8f7239869d449')]
+[PASS] 主实例台账始终不超过 256 KiB 配置 — records_bytes=53870 cap=262144
+[PASS] 全程未重启服务进程（PID 不变） — pid 31064 -> 31064
+[PASS] 持续抽查交接查询 P95 与最大值均在 250ms 内 — samples=1212 p50=1.268 p95=3.146 p99=5.154 max=10.172 errors=0
+[PASS] 持续抽查期间容量不变量无越界 — max_bytes=54028
+[PASS] 同目录重启新进程后台账留存可查（交接班跨进程） — records=65 trace=handover_retained pid=34776
+[PASS] 离线 CLI 可检查实际占用 — {
+  "available": true,
+  "path": "/tmp/anvilgap-volume-txgwnfct/handover.json",
+  "file_bytes": 64826,
+  "cap_bytes": 262144,
+  "records_bytes": 53870,
+  "records": 65,
+  "ttl_seconds": 0,
+  "seq": 72
+[PASS] usage 报告的 file_bytes 与磁盘文件一致 — api=64826 stat=64826
+[PASS] 4 KiB 小上限下 36 单持续写入，records_bytes 始终不超过配置 — final_bytes=3973 cap=4096 polls_over=0
+[PASS] 容量占满时产生可核对的 capacity_evicted 审计原因 — evictions=26 example={"seq": 8, "at_ms": 1796897465567, "action": "evict", "job": "f9e26f5a94cd4a7f", "reason": "capacity_evicted", "medium": "chalk", "klass": "anomaly", "bytes": 694, "trigger": "admit"}
+[PASS] 被容量淘汰且挤出内存窗口的早期单可经 trace 查到淘汰原因 — first=f9e26f5a disposition=capacity_evicted handover_state=capacity_evicted roster=unknown_sweep
+[PASS] 容量演练期间交接查询仍在 250ms 内 — p95=1.73 max=2.675 samples=31
+[PASS] TTL 2 秒到期后清理给出 ttl_expired 原因并移除 3 条台账记录 — before=['handover_retained', 'handover_retained', 'handover_retained'] expired=3 handover_state=['ttl_expired', 'ttl_expired', 'ttl_expired']
+[PASS] 到期只清理交接台账，内存在册窗口中的同批作业仍可查（两层独立） — roster_states=['complete', 'complete', 'complete'] dispositions=['live_roster', 'live_roster', 'live_roster']
+[PASS] 到期后新作业不受影响，再次清理无到期误删 — new=5d94f036 disposition=handover_retained
+
+===== 演练摘要 =====
+检查项 103，通过 103，结论：全部通过
+交接查询延迟(ms) p50=1.268 p95=3.146 p99=5.154 max=10.172 samples=1212 超250ms=0
+台账终态占用 53870 / 262144 字节；PID 31064 -> 31064
+容量演练：淘汰 26 次，终态 3973/4096 字节
+到期演练：TTL 移除 3 单，trace  disposition=['live_roster', 'live_roster', 'live_roster']
+报告已写入 /workspace/reports/handover-drill-report.json
+交接摘要已写入 /workspace/reports/handover-drill-report.md
