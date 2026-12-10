@@ -28,8 +28,11 @@ def read(service, endpoint, parameters):
 
 def write(service, endpoint, handler):
     if endpoint == "proofs":
-        values = body(handler, {"medium", "first", "count"})
-        return 200, service.proofs.read(string(values["medium"], "介质标识"), values["first"], values["count"])
+        values = body(handler, {"medium", "first", "count"}, optional={"budget_ms"})
+        return 200, service.proofs.read(
+            string(values["medium"], "介质标识"), values["first"], values["count"],
+            values.get("budget_ms"),
+        )
     if endpoint == "sweeps":
         values = body(handler, {"medium"})
         return 202, service.sweeps.submit(service.catalog_index.get(string(values["medium"], "介质标识")))

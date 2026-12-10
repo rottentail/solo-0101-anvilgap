@@ -46,6 +46,7 @@
               <label>起始块 <input type="number" id="first" name="first" value="0" min="0" required></label>
               <label>连续块数 <input type="number" name="count" value="1" min="1" max="4" required></label>
             </div>
+            <label>到期预算（毫秒，留空等到全部判明）<input type="number" name="budget" min="1" max="10000" step="1" placeholder="不设到期"></label>
             <button class="affirm" type="submit" disabled>核验块摘要</button>
           </form>
           <div id="receipt" class="receipt" aria-live="polite">等待核验</div>

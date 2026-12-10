@@ -26,7 +26,7 @@ docker run --rm -p 127.0.0.1:8427:8427 anvilgap:local
 | 方法与入口 | 使用方式 |
 | --- | --- |
 | `GET media` | 查盘面、封存摘要身份与通道 |
-| `POST proofs` | 传 `medium`、`first`、`count`，获取逐块核验及等待时间 |
+| `POST proofs` | 传 `medium`、`first`、`count`，获取逐块核验及等待时间；可选 `budget_ms` 给到期预算 |
 | `POST sweeps` | 传 `medium`，受理一个全扫 |
 | `GET sweeps`、`GET sweeps/{job}` | 查看在册作业、覆盖和异常 |
 | `POST sweeps/{job}/cancel` | 传 `{}`。作业保留已经接手的读组结果 |
@@ -42,7 +42,14 @@ docker run --rm -p 127.0.0.1:8427:8427 anvilgap:local
 python3 -m compileall -q anvilgap examples
 python3 examples/observe.py all
 python3 examples/compare.py --read-ms 6 --seconds 0.65
+python3 examples/budget.py
 ```
+
+`examples/budget.py` 用每块 6 毫秒的演示盘对白垩盘 10–13 块做三次带 50 毫秒到期预算的对照：空闲通道四块全部判明（第 11 块为摘要不符）、同通道全扫占线下只交付已判明的连续前缀与未判明范围、预算耗尽时连第一块都未判定；另附不带预算仍返回完整结果、等待中跨方案热发布且回执不串块、到期退出后同进程全扫与抽查继续的演练。带预算请求均在 85 毫秒内返回可用回执。
+
+### 到期预算回执
+
+`POST proofs` 可选传 1–10000 的整数 `budget_ms`。服务在受理时刻起算到期点：在通道队列中等到期则不判任何块直接交付；拿到通道后逐块读取，每块开读前检查到期，到期即停止，回执只含已经逐块判明的连续前缀。回执新增 `budget_ms`（不带预算为 `null`）、`timed_out` 与 `pending`（`first` 为首个未判块，`count` 为未判块数，全部判明时为 `{"first": null, "count": 0}`），原有字段保持不变。每个请求的块结论只来自本请求自己的读组，回执号互不相同。
 
 复演各自分配回环端口和临时数据目录。对照主动采集即时核验客户端延迟、各窗全扫推进、策略代次以及同一进程的内核计数。报告区分无全扫、异通道全扫、同通道全扫、热变更期间和撤回后工况。`--raw` 可保留逐请求证据。若在资源紧张的宿主机运行，可以对照 `gate_p95_ms` 与客户端计时。发布刷新已校验的读组取值，已持有旧策略的读组完整推进后再使用新值。
 

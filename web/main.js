@@ -96,9 +96,12 @@ get('proof-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(event.target);
   action(event.submitter, async () => {
-    const result = await api('proofs', { medium: data.get('medium'), first: Number(data.get('first')), count: Number(data.get('count')) });
+    const payload = { medium: data.get('medium'), first: Number(data.get('first')), count: Number(data.get('count')) };
+    const budget = Number(data.get('budget'));
+    if (Number.isInteger(budget) && budget > 0) payload.budget_ms = budget;
+    const result = await api('proofs', payload);
     renderReceipt(result);
-    return '即时核验完成。';
+    return result.timed_out ? '到期预算已到，回执只含已判明前缀。' : '即时核验完成。';
   });
 });
 

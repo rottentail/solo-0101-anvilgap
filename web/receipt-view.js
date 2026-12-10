@@ -2,7 +2,11 @@ import { get, make } from './dom.js';
 import { outcomes } from './i18n.js';
 
 export function renderReceipt(result) {
-  const head = make('p', `回执 ${result.receipt.slice(0, 8)} · 代次 ${result.edition} · ${result.duration_ms} 毫秒`);
+  const status = result.timed_out
+    ? ` · 到期退出（预算 ${result.budget_ms} 毫秒）`
+    : result.budget_ms ? ` · 预算 ${result.budget_ms} 毫秒内全部判明` : '';
+  const head = make('p',
+    `回执 ${result.receipt.slice(0, 8)} · 代次 ${result.edition} · ${result.duration_ms} 毫秒${status}`);
   const entries = result.blocks.map((block) => {
     const section = make('details');
     const summary = make('summary', `块 ${block.block} · ${outcomes[block.outcome]}`, block.outcome === 'matched' ? 'good' : 'bad');
@@ -19,5 +23,13 @@ export function renderReceipt(result) {
     section.append(summary, description);
     return section;
   });
-  get('receipt').replaceChildren(head, ...entries);
+  const nodes = [head, ...entries];
+  if (result.timed_out) {
+    const pending = result.pending;
+    const tail = pending.count === 1
+      ? `块 ${pending.first} 尚未判定`
+      : `块 ${pending.first}–${pending.first + pending.count - 1}（共 ${pending.count} 块）尚未判定`;
+    nodes.push(make('p', `到期时交付连续前缀，${tail}。`, 'bad'));
+  }
+  get('receipt').replaceChildren(...nodes);
 }
