@@ -16,8 +16,10 @@ def medium_home():
 
 
 @contextmanager
-def instance(home, read_ms=0):
+def instance(home, read_ms=0, coalesce=True):
     args = [executable, "-m", "anvilgap", "--home", str(home), "--demo", "--port", "0", "--read-ms", str(read_ms)]
+    if not coalesce:
+        args.append("--no-coalesce")
     with Popen(args, cwd=ROOT, stdout=PIPE, bufsize=0) as process:
         try:
             with DefaultSelector() as watcher:

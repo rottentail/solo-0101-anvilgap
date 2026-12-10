@@ -9,3 +9,8 @@ export const events = {
   sweep_cancelling: '全扫取消请求', sweep_finished: '全扫结束', slice_started: '读组开始', slice_finished: '读组完成',
 };
 export const rails = { kiln: '窑线', spare: '副线' };
+export const schemes = {
+  coalesced: '同块合并读组',
+  solo: '单请求读组',
+  dedicated: '独立读组（未合并）',
+};

@@ -17,6 +17,8 @@ def arguments():
     parser.add_argument("--port", type=int, default=8427, help="端口，0 选择临时端口")
     parser.add_argument("--demo", action="store_true", help="在空目录生成确定性演示介质")
     parser.add_argument("--read-ms", type=int, default=0, choices=range(0, 21), help="每块的演练等待（毫秒）")
+    parser.add_argument("--no-coalesce", action="store_true",
+                        help="关闭同块并发请求的单飞合并，退回每请求独立读组（用于前后对照）")
     parser.add_argument("--verbose", action="store_true", help="输出 HTTP 访问日志")
     return parser.parse_args()
 
@@ -26,7 +28,7 @@ def main():
     with private_home(args.home):
         if args.demo:
             seed(args.home)
-        app = VerifyService(args.home, args.read_ms)
+        app = VerifyService(args.home, args.read_ms, coalesce=not args.no_coalesce)
         try:
             with Server((args.host, args.port), app, args.verbose) as server:
                 signal.signal(signal.SIGTERM, lambda *_: Thread(target=server.shutdown, daemon=True).start())
