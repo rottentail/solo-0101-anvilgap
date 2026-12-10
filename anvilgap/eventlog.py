@@ -12,14 +12,26 @@ class EventLog:
         self.sequence = 0
         self.events = deque(maxlen=limit)
         self.lock = Lock()
+        self.listeners = []
+
+    def subscribe(self, listener):
+        """Register a synchronous listener invoked after each event is retained."""
+        self.listeners.append(listener)
 
     def add(self, event, **details):
         with self.lock:
             self.sequence += 1
-            self.events.append({
+            record = {
                 "sequence": self.sequence, "at_ns": monotonic_ns(),
                 "event": event, **details,
-            })
+            }
+            self.events.append(record)
+        for listener in tuple(self.listeners):
+            try:
+                listener(record)
+            except Exception:
+                # 观测订阅不得阻断受理与读组主流程。
+                pass
 
     def page(self, run, after, limit):
         if run and run != self.run:

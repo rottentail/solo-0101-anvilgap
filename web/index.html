@@ -44,11 +44,26 @@
             <label for="medium">介质</label><select id="medium" name="medium" required></select>
             <div class="paired">
               <label>起始块 <input type="number" id="first" name="first" value="0" min="0" required></label>
-              <label>连续块数 <input type="number" name="count" value="1" min="1" max="4" required></label>
+              <label>连续块数 <input type="number" name="count" value="1" min="1" max="12" required></label>
             </div>
             <button class="affirm" type="submit" disabled>核验块摘要</button>
           </form>
           <div id="receipt" class="receipt" aria-live="polite">等待核验</div>
+        </section>
+        <section class="surface tool" aria-labelledby="trial-heading">
+          <div class="section-head"><h2 id="trial-heading">限时试行</h2><span id="trial-state" class="quiet">无试行</span></div>
+          <form id="trial-form">
+            <label>候选后台每组上限（块）<input type="number" name="slice" min="1" max="24" value="1" required></label>
+            <label>候选组间留白（毫秒）<input type="number" name="gap" min="0" max="80" value="0" required></label>
+            <div class="paired">
+              <label>完整样本数 <input type="number" name="min" value="12" min="1" max="200" required></label>
+              <label>试行窗长（毫秒）<input type="number" name="window" value="2000" min="25" max="10000" required></label>
+            </div>
+            <p class="trial-rule">裁决约定：窗内满 12 个新代次完整样本后，回执 P95 &gt; 120 毫秒或铜纹推进 &lt; 24 块即自动恢复试行前取值；窗尽不足 12 记为样本不足；试行中另发方案按人工接管结束。</p>
+            <button class="warm" type="submit" disabled>启动限时试行</button>
+          </form>
+          <div id="trial-status" class="receipt" aria-live="polite">尚未启动试行。</div>
+          <div id="trial-history" class="trial-history"></div>
         </section>
         <section class="surface tool" aria-labelledby="policy-heading">
           <div class="section-head"><h2 id="policy-heading">策略热变更</h2><span id="policy-epoch" class="quiet"></span></div>

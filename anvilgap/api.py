@@ -1,4 +1,4 @@
-from .http_input import body, query, query_number, string
+from .http_input import body, query, query_number, read_json, string
 from .problems import Problem
 
 
@@ -19,6 +19,10 @@ def read(service, endpoint, parameters):
         return service.sweeps.detail(endpoint.split("/")[1])
     if endpoint == "policy":
         return service.hot.public()
+    if endpoint == "trials":
+        return service.trials.list()
+    if endpoint.startswith("trials/") and endpoint.count("/") == 1:
+        return service.trials.detail(endpoint.split("/")[1])
     if endpoint == "pulse":
         return service.pulse()
     if endpoint == "process":
@@ -42,4 +46,6 @@ def write(service, endpoint, handler):
     if endpoint == "policy/restore":
         values = body(handler, {"base", "origin"})
         return 201, service.hot.restore(values["base"], values["origin"])
+    if endpoint == "trials":
+        return 201, service.trials.start(read_json(handler))
     raise Problem(404, "route_missing", "未找到该接口。")

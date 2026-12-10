@@ -4,6 +4,7 @@ import { volumes, sweepTable } from './coverage-view.js';
 import { refreshEvents } from './event-view.js';
 import { activeNumber, editedBase, resetEdit, showPolicy } from './policy-view.js';
 import { renderReceipt } from './receipt-view.js';
+import { renderTrials } from './trial-view.js';
 
 let catalog;
 let refreshing = false;
@@ -33,8 +34,8 @@ async function refresh() {
   if (refreshing || mutating) return;
   refreshing = true;
   try {
-    const [pulse, process, policy, sweeps] = await Promise.all([
-      api('pulse'), api('process'), api('policy'), api('sweeps'),
+    const [pulse, process, policy, sweeps, trials] = await Promise.all([
+      api('pulse'), api('process'), api('policy'), api('sweeps'), api('trials'),
     ]);
     if (catalog?.run !== pulse.run) setupMedia(await api('media'));
     get('service-lamp').classList.add('online');
@@ -53,6 +54,7 @@ async function refresh() {
       viewSignature = signature;
     }
     showPolicy(policy);
+    renderTrials(trials);
     await refreshEvents();
   } catch (error) {
     get('service-lamp').classList.remove('online');
@@ -121,6 +123,21 @@ get('restore-form').addEventListener('submit', (event) => {
     const edition = await api('policy/restore', { base: activeNumber(), origin });
     resetEdit();
     return `方案 #${edition.number} 已应用代次 #${origin} 的取值。`;
+  });
+});
+
+get('trial-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  action(event.submitter, async () => {
+    const trial = await api('trials', {
+      base: activeNumber(),
+      limits: { slice_blocks: Number(data.get('slice')), gap_ms: Number(data.get('gap')) },
+      min_samples: Number(data.get('min')),
+      window_ms: Number(data.get('window')),
+    });
+    return `限时试行 ${trial.id.slice(0, 10)} 已生效：候选代次 #${trial.trial_edition}，`
+      + `满 ${trial.thresholds.min_samples} 样本后按 P95/${trial.thresholds.copper_min_blocks} 块规则裁决。`;
   });
 });
 

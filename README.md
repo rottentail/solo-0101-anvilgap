@@ -33,14 +33,29 @@ docker run --rm -p 127.0.0.1:8427:8427 anvilgap:local
 | `GET policy` | 查看生效代次和保留取值 |
 | `POST policy/install` | 传 `base` 和 `limits`，其中含 `slice_blocks` 和 `gap_ms` |
 | `POST policy/restore` | 传 `base` 和保留的历史代次 `origin` |
+| `GET trials`、`GET trials/{id}` | 查看当前试行与有界试行记录（含样本、P95、铜纹推进、理由、恢复/接管代次） |
+| `POST trials` | 传 `base`、`limits`、`window_ms`，可选 `min_samples`、`p95_limit_ms`、`copper_min_blocks`、`sample_medium`、`scan_medium` |
 | `GET pulse`、`GET process` | 获取服务样本、进程身份和 Linux 计数 |
 | `GET events` | 省略参数读最新页。用 `run`、`after`、`limit` 续读 |
+
+## 限时试行
+
+值守台可以对候选读组取值发起一次有界试行。试行启动时候选取值以新方案代次在线安装；只有生效之后、且携带该新代次的即时核验回执与铜纹读组完成事件计入样本，跨过生效时刻的旧请求和旧读组（旧代次）不计入。默认裁决约定为：窗内凑满 12 个完整样本后，回执 P95 超过 120 毫秒，或铜纹盘新代次读组推进不足 24 块，即自动撤回到试行前取值并留下触发理由（`withdrawn`）；两项都满足则 `passed`，候选取值保留；窗长耗尽仍不足 12 个样本为 `insufficient`，同样回退；试行进行中同事经 `policy/install` 另发方案时，旧试行以 `superseded` 结束并记录接管代次。中文工位右侧“限时试行”面板使用同一接口，每秒刷新进度与历史。
+
+值守演练脚本在隔离临时目录以每块 6 毫秒启动真实入口，保持同一 PID 与运行标识：提交一个铜纹盘全扫并连续推进到底，启动两个客户端以闭环节拍持续抽查白垩盘 10–12 连续块（含周期覆盖第 11 块不符点），依次核对通过、P95 撤回、铜纹不足撤回、420 毫秒短窗样本不足和同事人工接管，并独立读盘复核错块摘要。
+
+```bash
+python3 examples/trial_drill.py --read-ms 6
+```
+
+证据写入 `evidence/trial-drill/`：`trial_records.json`（全部阶段、服务端试行记录、边界归属、连续性标记与核对清单）、`trial_drill_report.md`（中文核对报告）、`client_samples.jsonl`（两个客户端逐请求计时与逐块裁决）。任一硬性核对失败时脚本以非零码退出。
 
 ## 运行对照
 
 ```bash
 python3 -m compileall -q anvilgap examples
 python3 examples/observe.py all
+python3 examples/trial_drill.py --read-ms 6
 python3 examples/compare.py --read-ms 6 --seconds 0.65
 ```
 

@@ -18,7 +18,7 @@ class Geometry:
 
     def requested(self, first, count):
         integer(first, 0, self.blocks - 1, "起始块")
-        integer(count, 1, 4, "块数")
+        integer(count, 1, 12, "块数")
         if first + count > self.blocks:
             raise Problem(422, "outside_medium", "请求区间越过介质末块。")
         return range(first, first + count)

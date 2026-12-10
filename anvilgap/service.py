@@ -7,6 +7,7 @@ from .proof import ProofDesk
 from .readgroups import ReadGroups
 from .samplebook import Samples
 from .sweep import SweepDesk
+from .trials import TrialDesk
 
 
 class VerifyService:
@@ -18,6 +19,7 @@ class VerifyService:
         self.groups = ReadGroups(self.catalog_index, FaceReader(read_ms), self.samples)
         self.proofs = ProofDesk(self.catalog_index, self.hot, self.groups, self.samples, self.events)
         self.sweeps = SweepDesk(self.groups, self.hot, self.events)
+        self.trials = TrialDesk(self.hot, self.events, self.catalog_index)
         self.events.add("service_started", edition=self.hot.current().number)
 
     def catalog(self):
@@ -31,4 +33,5 @@ class VerifyService:
         return sample(self.events.run)
 
     def close(self):
+        self.trials.close()
         self.sweeps.close()
